@@ -1,7 +1,8 @@
 // Lanceur de l'app en local (npm run app) — aucune dépendance.
 // 1. Démarre Supabase local (rien à faire s'il tourne déjà).
-// 2. Lance next dev.
-// 3. Ouvre http://localhost:3000 dans le navigateur par défaut dès que l'app répond.
+// 2. Met les données à jour : synchro Garmin puis sorties téléphone (D35). Un échec n'empêche pas l'app de démarrer.
+// 3. Lance next dev.
+// 4. Ouvre http://localhost:3000 dans le navigateur par défaut dès que l'app répond.
 // Ctrl + C arrête l'app (Supabase continue de tourner : npm run db:stop pour l'arrêter).
 
 import { spawn, spawnSync } from "node:child_process";
@@ -29,7 +30,19 @@ if (status.status === 0) {
   }
 }
 
-// 2. next dev
+// 2. Données à jour (D35) : T42_NO_SYNC=1 pour sauter cette étape.
+if (!process.env.T42_NO_SYNC) {
+  for (const [label, script] of [
+    ["Synchro Garmin", "sync"],
+    ["Import des sorties téléphone", "import:phone"],
+  ]) {
+    step(`${label}…`);
+    const run = spawnSync("npm", ["run", "--silent", script], { cwd: ROOT, stdio: "inherit" });
+    if (run.status !== 0) console.warn(`  ⚠ ${label} a échoué : l'app démarre quand même avec les données déjà en base.`);
+  }
+}
+
+// 3. next dev
 step("Démarrage de l'app (next dev)…");
 const next = spawn(process.execPath, ["node_modules/next/dist/bin/next", "dev"], { cwd: ROOT, stdio: "inherit" });
 const stop = () => {
@@ -39,7 +52,7 @@ process.on("SIGINT", stop);
 process.on("SIGTERM", stop);
 next.on("exit", (code) => process.exit(code ?? 0));
 
-// 3. Ouvre le navigateur quand l'app répond (la première requête compile la page, elle peut prendre quelques secondes).
+// 4. Ouvre le navigateur quand l'app répond (la première requête compile la page, elle peut prendre quelques secondes).
 for (let i = 0; i < 120; i++) {
   try {
     const res = await fetch(URL_APP, { redirect: "manual" });
