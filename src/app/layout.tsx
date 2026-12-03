@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 
@@ -20,6 +20,16 @@ const display = Barlow_Condensed({
 export const metadata: Metadata = {
   title: "Target 42",
   description: "Target 42 — pilotage de la préparation marathon (Annecy, avril 2027, objectif sub 3h30).",
+  // Installation sur l'écran d'accueil de l'iPhone (D35) : plein écran, nom court.
+  appleWebApp: { capable: true, title: "Target 42", statusBarStyle: "default" },
+};
+
+// Couleur de la barre du navigateur = fond de page (token bg), zoom laissé libre (accessibilité).
+export const viewport: Viewport = {
+  themeColor: "#FAF7F3",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 // Layout racine : uniquement <html> et <body>. Chaque écran pose sa navigation (AppNav).
