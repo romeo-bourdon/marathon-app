@@ -46,19 +46,22 @@ Prompts prêts à l'emploi : `docs/missions/phase-1.md`.
 - [x] P2-M8 — Échéances + saisie manuelle d'une sortie (D18, D33)
 - [x] P2-M9 — Nettoyage du prototype (D25) et contrôle de fin de phase
 
-## Phase 3 — Intelligence (janv.)
+## Phase 3 — En ligne et sur le téléphone (déc.) — D35
+- [x] PWA : manifeste, icônes, écran d'accueil (D35)
+- [x] Lanceur : synchro Garmin + import des sorties téléphone au démarrage (D35)
+- [ ] P3-M1 — Comptes Supabase (cloud) et Vercel, liés au repo GitHub (Roméo, guidé par le QG)
+- [ ] P3-M2 — Mise en ligne : schéma et données vers Supabase cloud, déploiement Vercel, vrai écran de connexion (D26), `AUTO_LOGIN` désactivé en ligne
+- [ ] P3-M3 — Synchro Garmin automatique (tâche planifiée Vercel, 1×/jour) + bouton « Synchroniser » + import des sorties Strava sans le Mac
+- [ ] P3-M4 — Installation sur l'iPhone, test du questionnaire du matin et du journal après séance au quotidien
+- [ ] P3-M5 — Accès tuteur en lecture seule
+- [ ] Rappels (notification « questionnaire du matin ») — à étudier après P3-M4
+
+## Phase 4 — Intelligence (janv.) — D37
 - [ ] `SCIENCE.md` : formules et sources
 - [ ] `src/engine/` : métriques d'entraînement (charge, forme/fatigue…) + tests
 - [ ] Vue « état de forme » (score calculé par `engine/`, remplace les valeurs « démo » de D16)
-- [ ] Coach IA dans l'app (prompt mis au point dans le projet Claude Coach)
+- [ ] **Coach IA en chat**, réponses en temps réel (API Claude), accessible depuis Aujourd'hui (D37)
 - [ ] Analyse IA de chaque séance : données + journal (`session_analysis`, D20)
-
-## Phase 4 — En ligne et mobile (fin janv.)
-- [ ] Écran de connexion réel (e-mail + mot de passe), obligatoire avant la mise en ligne (D26)
-- [ ] Déploiement Vercel + Supabase cloud
-- [ ] Synchro Garmin automatique (tâche planifiée) + bouton « Synchroniser »
-- [ ] PWA installable
-- [ ] Accès tuteur en lecture seule
 
 ## Phase 5 — Utilisation (fév.–avril)
 - [ ] Corrections et petites améliorations uniquement

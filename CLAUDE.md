@@ -3,13 +3,19 @@
 App web perso de pilotage d'une préparation marathon (Défi G1-G2, Centrale Lille).
 Un seul utilisateur (Roméo) + un accès tuteur en lecture seule.
 
+## Début et fin de session (D34)
+- **Début** : `git pull`, puis lis `docs/STATUS.md` (état, prochaine action, ce qui attend Roméo). Commande : `/reprendre`.
+- **Fin** : mets à jour `docs/STATUS.md`, coche `docs/ROADMAP.md`, ajoute les décisions à `docs/DECISIONS.md`, push. Commande : `/cloture`.
+- Une seule session à la fois dans un même dossier ; ne jamais embarquer les changements non commités d'une autre session.
+
 ## Avant toute tâche
 Lis les documents utiles dans `docs/` :
 - `docs/VISION.md` — pourquoi l'app existe, périmètre, principes
 - `docs/ARCHITECTURE.md` — modules, flux de données, règles (À RESPECTER)
 - `docs/DECISIONS.md` — décisions prises (ne pas les contredire sans le signaler)
 - `docs/ROADMAP.md` — phase en cours et tâches
-- `docs/DESIGN.md` — direction visuelle
+- `docs/DESIGN.md` — direction visuelle (et `docs/maquettes/` pour les écrans)
+- `docs/STATUS.md` — état courant et prochaine action
 
 Avant d'écrire du code Next.js : lis `AGENTS.md` et le guide correspondant dans `node_modules/next/dist/docs/` (cette version de Next.js diffère de ce que tu connais).
 
