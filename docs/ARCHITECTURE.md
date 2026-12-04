@@ -107,7 +107,7 @@ Plus tard (créées quand elles servent) :
 ## 6. Environnements
 1. **Local** : `npm run dev` + Supabase local (Docker Desktop requis) ; `npm test` pour les tests ; `npm run sync` pour importer depuis Garmin. Connexion automatique (`AUTO_LOGIN`, D26).
 2. **En ligne** (P3-M2) : https://target-42.vercel.app — GitHub `main` → Vercel (projet `target-42`, équipe `gamma3005`, déploiement à chaque push) + Supabase cloud (projet `target-42`, ref `lpuvipovbactgsvtuido`). Vraie connexion par e-mail + mot de passe, inscriptions fermées, pas d'`AUTO_LOGIN`.
-   - Schéma : `npx supabase db push --linked` (la CLI v3 vise la base locale par défaut).
+   - Schéma : `npx supabase db push --remote` (la CLI v3 vise la base locale par défaut).
    - Données : `npm run cloud:copy` copie la base locale vers le cloud (upsert, idempotent, compare les nombres de lignes). Elle ne supprime rien dans le cloud.
    - **Source de vérité = le cloud** (D38). Tant que la synchro en ligne (P3-M3) n'existe pas : synchro Garmin / import téléphone sur le Mac, puis `npm run cloud:copy`.
 

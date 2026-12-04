@@ -28,7 +28,7 @@ La base contient des données réelles (journal non resynchronisable) : **jamais
 App en ligne : **https://target-42.vercel.app** (connexion par e-mail + mot de passe ; installable sur l'iPhone : Safari → Partager → « Sur l'écran d'accueil »).
 
 - Déploiement : automatique à chaque push sur `main` (Vercel, projet `target-42`).
-- Base : Supabase cloud (projet `target-42`). Migrations : `npx supabase db push --linked`.
+- Base : Supabase cloud (projet `target-42`). Migrations : `npx supabase db push --remote`.
 - Copier les données locales vers le cloud : `npm run cloud:copy` (clés dans `.env.cloud`, voir `.env.example` ; sans risque si relancé).
 - Le cloud fait foi (D38) : remplir le journal et le questionnaire **en ligne**. Après une synchro sur le Mac, relancer `npm run cloud:copy` (jusqu'à P3-M3).
 
