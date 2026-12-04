@@ -105,6 +105,10 @@ Plus tard (créées quand elles servent) :
 - API Claude pour le coach (phase 3)
 
 ## 6. Environnements
-1. **Local** : `npm run dev` + Supabase local (Docker Desktop requis) ; `npm test` pour les tests ; `npm run sync` pour importer depuis Garmin
-2. **En ligne** (phase 4) : GitHub → Vercel (aperçu par branche) + Supabase cloud
-Secrets : `.env.local` en local, variables d'environnement Vercel en ligne. Jamais dans le repo.
+1. **Local** : `npm run dev` + Supabase local (Docker Desktop requis) ; `npm test` pour les tests ; `npm run sync` pour importer depuis Garmin. Connexion automatique (`AUTO_LOGIN`, D26).
+2. **En ligne** (P3-M2) : https://target-42.vercel.app — GitHub `main` → Vercel (projet `target-42`, équipe `gamma3005`, déploiement à chaque push) + Supabase cloud (projet `target-42`, ref `lpuvipovbactgsvtuido`). Vraie connexion par e-mail + mot de passe, inscriptions fermées, pas d'`AUTO_LOGIN`.
+   - Schéma : `npx supabase db push --linked` (la CLI v3 vise la base locale par défaut).
+   - Données : `npm run cloud:copy` copie la base locale vers le cloud (upsert, idempotent, compare les nombres de lignes). Elle ne supprime rien dans le cloud.
+   - **Source de vérité = le cloud** (D38). Tant que la synchro en ligne (P3-M3) n'existe pas : synchro Garmin / import téléphone sur le Mac, puis `npm run cloud:copy`.
+
+Secrets : `.env.local` (local), `.env.cloud` (clés du cloud pour `cloud:copy`), variables d'environnement Vercel en ligne (Production : `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `GARMIN_PERSONAL_API_KEY`). Jamais dans le repo.
