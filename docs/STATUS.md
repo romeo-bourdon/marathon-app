@@ -4,7 +4,7 @@
 > **À mettre à jour à la fin de chaque session** (commande `/cloture`). C'est la mémoire courte du projet :
 > l'historique complet est dans `DECISIONS.md` et `ROADMAP.md`.
 
-Dernière mise à jour : 2026-12-03 (QG)
+Dernière mise à jour : 2026-12-04 (QG)
 
 ## En une phrase
 Phases 1 et 2 finies (app complète en local sur le Mac, design v2.2, vraies données) ; **priorité : mettre l'app en ligne et sur le téléphone** pour remplir les questionnaires au quotidien, puis le **coach IA en chat** (objectif final).
@@ -16,12 +16,12 @@ Phases 1 et 2 finies (app complète en local sur le Mac, design v2.2, vraies don
 | Données | ✅ Garmin jusqu'au 25/11 ; sorties téléphone importées depuis Strava (49, D32, D36) |
 | Montre Garmin | ⚠️ **en panne (chargeur cassé)** depuis ~26/11 : les sorties sont sur Strava uniquement (D36) |
 | PWA (installable sur l'écran d'accueil) | ✅ manifeste + icônes (D35) ; reste la mise en ligne |
-| En ligne (Supabase cloud + Vercel) | ❌ à faire — **P3-M1 / P3-M2** |
+| En ligne (Supabase cloud + Vercel) | 🟡 comptes et projets créés (P3-M1 ✅) ; mise en ligne **P3-M2** à faire |
 | Coach IA (chat) | ❌ phase 4 (D37) |
 
 ## Prochaine action
 1. **Roméo** : les actions de la section suivante.
-2. **Ensuite** : P3-M1 (comptes en ligne, Roméo guidé par le QG), puis P3-M2 (mise en ligne, Claude Code sur le Mac). Voir `docs/missions/phase-3.md`.
+2. **Ensuite** : P3-M2 (mise en ligne, Claude Code sur le Mac, ref Supabase et projet Vercel dans `docs/missions/phase-3.md`).
 
 ## En attente de Roméo
 - [ ] Remplacer le texte des instructions du projet Claude « QG-APP Marathon » (voir D34) et la description (Strava → Garmin, D13).

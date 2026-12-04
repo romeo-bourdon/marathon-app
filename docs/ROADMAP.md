@@ -49,7 +49,7 @@ Prompts prêts à l'emploi : `docs/missions/phase-1.md`.
 ## Phase 3 — En ligne et sur le téléphone (déc.) — D35
 - [x] PWA : manifeste, icônes, écran d'accueil (D35)
 - [x] Lanceur : synchro Garmin + import des sorties téléphone au démarrage (D35)
-- [ ] P3-M1 — Comptes Supabase (cloud) et Vercel, liés au repo GitHub (Roméo, guidé par le QG)
+- [x] P3-M1 — Comptes Supabase (cloud) et Vercel, liés au repo GitHub (2026-12-04)
 - [ ] P3-M2 — Mise en ligne : schéma et données vers Supabase cloud, déploiement Vercel, vrai écran de connexion (D26), `AUTO_LOGIN` désactivé en ligne
 - [ ] P3-M3 — Synchro Garmin automatique (tâche planifiée Vercel, 1×/jour) + bouton « Synchroniser » + import des sorties Strava sans le Mac
 - [ ] P3-M4 — Installation sur l'iPhone, test du questionnaire du matin et du journal après séance au quotidien

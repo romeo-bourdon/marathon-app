@@ -23,6 +23,10 @@ Gratuit tous les deux. **Ne colle jamais une clé ni un mot de passe dans un cha
 
 ## P3-M2 — Mise en ligne · Claude Code sur le Mac · Opus
 
+Ressources créées le 2026-12-04 (pas des secrets) :
+- Supabase : organisation « Romeo » (plan Free), projet **target-42**, ref **`lpuvipovbactgsvtuido`**, URL `https://lpuvipovbactgsvtuido.supabase.co`, région eu-west-1 (Irlande). Accès API et RLS automatiques activés sur les nouvelles tables. Mot de passe de la base : chez Roméo (gestionnaire de mots de passe), à saisir dans le terminal quand la CLI le demande.
+- Vercel : équipe **gamma** (`gamma3005`, plan Hobby), projet **target-42** importé depuis `romeobourdon-web/marathon-app` (branche `main`), **pas encore déployé** (aucune variable). L'adresse `*.vercel.app` sera attribuée au premier déploiement. Ne pas ajouter l'intégration « Supabase » de Vercel (elle créerait un autre projet).
+
 Avant : Docker ouvert, base locale démarrée, `npm run db:backup`.
 
 ```
