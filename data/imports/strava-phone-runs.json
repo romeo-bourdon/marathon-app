@@ -1,7 +1,7 @@
 {
- "_comment": "Sorties enregistrées au téléphone (app Strava), absentes de Garmin. Extraites par le QG via le connecteur Strava le 2026-11-18 (D18, D31). Résumés seulement : pas de GPS, pas de FC (le téléphone n'en mesure pas). Méthode : une activité Strava sans cadence ni calories = enregistrée au téléphone ; validée en recoupant les totaux hebdomadaires Garmin de l'app (S1 à S8 identiques). Exclus : le doublon téléphone du 2026-05-15 (même sortie que Garmin) et une activité vide du 2026-09-03. Ajout du 2026-12-03 : 2 sorties (29 nov., 2 déc.) faites au téléphone pendant la panne du chargeur Garmin (D36).",
- "count": 49,
- "total_km": 353.0,
+ "_comment": "Sorties enregistrées au téléphone (app Strava), absentes de Garmin. Extraites par le QG via le connecteur Strava le 2026-11-18 (D18, D31). Résumés seulement : pas de GPS, pas de FC (le téléphone n'en mesure pas). Méthode : une activité Strava sans cadence ni calories = enregistrée au téléphone ; validée en recoupant les totaux hebdomadaires Garmin de l'app (S1 à S8 identiques). Exclus : le doublon téléphone du 2026-05-15 (même sortie que Garmin) et une activité vide du 2026-09-03. Ajout du 2026-12-03 : 2 sorties (29 nov., 2 déc.) faites au téléphone pendant la panne du chargeur Garmin (D36). Ajout du 2026-12-07 : sortie du 3 déc. (durée totale Strava de 18 h = enregistrement oublié, ramenée au temps en mouvement).",
+ "count": 50,
+ "total_km": 359.7,
  "activities": [
   {
    "strava_id": "18186425708",
@@ -492,6 +492,16 @@
    "moving_time_s": 3927,
    "elapsed_time_s": 3960,
    "elevation_gain_m": 14.9
+  },
+  {
+   "strava_id": "21224850231",
+   "start_local": "2026-12-03T18:29:53",
+   "timezone": "Europe/Paris",
+   "sport": "running",
+   "distance_m": 6643.2,
+   "moving_time_s": 1816,
+   "elapsed_time_s": 1816,
+   "elevation_gain_m": 6.8
   }
  ]
 }
