@@ -29,8 +29,9 @@ App en ligne : **https://target-42.vercel.app** (connexion par e-mail + mot de p
 
 - Déploiement : automatique à chaque push sur `main` (Vercel, projet `target-42`).
 - Base : Supabase cloud (projet `target-42`). Migrations : `npx supabase db push --remote`.
-- Copier les données locales vers le cloud : `npm run cloud:copy` (clés dans `.env.cloud`, voir `.env.example` ; sans risque si relancé).
-- Le cloud fait foi (D38) : remplir le journal et le questionnaire **en ligne**. Après une synchro sur le Mac, relancer `npm run cloud:copy` (jusqu'à P3-M3).
+- `npm run cloud:copy` a servi à la mise en ligne (P3-M2) ; **ne plus le lancer** depuis la synchro en ligne (D39).
+- Le cloud fait foi (D38) : remplir le journal et le questionnaire **en ligne**.
+- Synchro en ligne (D39) : automatique chaque jour à 05:00 UTC, ou bouton « Synchroniser » sur Aujourd'hui. Une sortie faite sans la montre : le QG l'ajoute à `data/imports/strava-phone-runs.json` et pousse ; elle est importée au déploiement suivant + synchro.
 
 ## Structure
 
