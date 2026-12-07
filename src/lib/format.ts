@@ -140,3 +140,11 @@ export function formatFeeling(feeling: number): string {
 export function formatWeekday(isoDate: string): string {
   return formatDate(isoDate).split(" ")[0];
 }
+
+const parisDateTime = new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" });
+
+/** Instant ISO 8601 → « lun. 7 déc. à 06:00 » (heure de Paris), pour la dernière synchro. */
+export function formatDateTime(iso: string): string {
+  const parts = Object.fromEntries(parisDateTime.formatToParts(new Date(iso)).map((p) => [p.type, p.value]));
+  return `${parts.weekday} ${parts.day} ${parts.month} à ${parts.hour}:${parts.minute}`;
+}

@@ -11,7 +11,7 @@ import { StatusBand } from "@/components/ui/status-band";
 import { TrendChart } from "@/components/ui/trend-chart";
 import { WeekChart } from "@/components/ui/week-chart";
 import { WEEK_STATUS_CHIP } from "@/components/ui/week-status";
-import { getActivities, getFormDemo, getLatestCheckin, getPlanStart, getRace, getSessions, getWellness } from "@/db/repository";
+import { getActivities, getFormDemo, getLastSuccessfulSync, getLatestCheckin, getPlanStart, getRace, getSessions, getWellness } from "@/db/repository";
 import { barHeightsPct, niceScaleMax } from "@/engine/chart";
 import { EASY_FOCUS_DAYS, easyRunFocus } from "@/engine/endurance";
 import { cappedPct, planProgressPct } from "@/engine/progress";
@@ -20,6 +20,7 @@ import { addDays, splitWeeksDays, todayInParis } from "@/lib/dates";
 import {
   formatClock,
   formatDate,
+  formatDateTime,
   formatDayInitial,
   formatDistance,
   formatDistanceParts,
@@ -35,6 +36,10 @@ import { currentWeek, daysToRace } from "@/planner/calendar";
 import { TOTAL_WEEKS, TYPE_LABELS } from "@/planner/plan";
 import { volumeTrend, weekSummary } from "@/planner/summary";
 import { dayFocus, offPlanActivities, weekDays } from "@/planner/today";
+import { SyncButton } from "./sync-button";
+
+/** Durée max. des server actions de la page (bouton « Synchroniser », D39) : limite du plan Hobby. */
+export const maxDuration = 60;
 
 const NBSP = " ";
 /** Pas de la grille du graphique de volume (km). */
@@ -56,13 +61,14 @@ export default function TodayPage() {
 async function Today() {
   await connection();
   const today = todayInParis();
-  const [race, planStart, sessions, activities, wellness, checkin] = await Promise.all([
+  const [race, planStart, sessions, activities, wellness, checkin, lastSync] = await Promise.all([
     getRace(),
     getPlanStart(),
     getSessions(today),
     getActivities(),
     getWellness(addDays(today, -2), today),
     getLatestCheckin(today),
+    getLastSuccessfulSync(),
   ]);
 
   // Bandeau
@@ -264,6 +270,9 @@ async function Today() {
                 }))}
               />
             </Card>
+          </div>
+          <div className="lg:order-last lg:col-span-6">
+            <SyncButton lastSync={lastSync ? `Dernière synchro : ${formatDateTime(lastSync)}` : "Aucune synchro pour l'instant."} />
           </div>
         </div>
       </main>

@@ -194,6 +194,21 @@ export async function getCurrentUserId(): Promise<string> {
   return data.user.id;
 }
 
+/** Fin de la dernière synchro réussie (ISO 8601), toutes sources confondues ; null si aucune. */
+export async function getLastSuccessfulSync(): Promise<string | null> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("sync_run")
+    .select("finished_at")
+    .eq("status", "success")
+    .not("finished_at", "is", null)
+    .order("finished_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) fail("dernière synchro", error);
+  return data?.finished_at ?? null;
+}
+
 // ── Écritures depuis les écrans (session de l'utilisateur, RLS) ─────────────
 
 /** Ajoute une échéance (course ou test, D33). */
@@ -355,6 +370,30 @@ export async function getActivityStarts(userId: string, source: SyncSource): Pro
     .range(0, 9999);
   if (error) fail("départs des activités", error);
   return data.map((a) => ({ startTime: a.start_time, date: a.local_date }));
+}
+
+/** Parmi ces activités, celles qui ont déjà des séries temporelles (synchro : FIT manquants). */
+export async function getStreamActivityIds(userId: string, activityIds: string[]): Promise<Set<string>> {
+  const found = new Set<string>();
+  const admin = createSupabaseAdminClient();
+  for (let i = 0; i < activityIds.length; i += 200) {
+    const { data, error } = await admin
+      .from("activity_stream")
+      .select("activity_id")
+      .eq("user_id", userId)
+      .in("activity_id", activityIds.slice(i, i + 200));
+    if (error) fail("séries temporelles connues", error);
+    data.forEach((r) => found.add(r.activity_id));
+  }
+  return found;
+}
+
+/** Propriétaire des données (D03 : un seul athlète, celui qui a un profil). Sert à la tâche planifiée. */
+export async function getOwnerUserId(): Promise<string> {
+  const { data, error } = await createSupabaseAdminClient().from("athlete_profile").select("user_id").range(0, 1);
+  if (error) fail("profil athlète", error);
+  if (data.length !== 1) throw new Error(`Un seul profil athlète attendu, ${data.length} trouvé(s).`);
+  return data[0].user_id;
 }
 
 export interface LinkState {

@@ -56,6 +56,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Tout sauf les fichiers statiques, les images et le manifeste PWA (public, D35).
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
+  // Tout sauf les fichiers statiques, les images, le manifeste PWA (public, D35) et la tâche planifiée
+  // (protégée par son propre secret, CRON_SECRET, D39).
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|api/cron/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
 };

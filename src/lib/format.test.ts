@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   formatClock,
   formatDate,
+  formatDateTime,
   formatDistance,
   formatDistanceParts,
   formatDurationApprox,
@@ -149,5 +150,12 @@ describe("formatFeeling", () => {
 describe("formatWeekday", () => {
   it("jour court", () => {
     expect(formatWeekday("2026-11-17")).toBe("mar.");
+  });
+});
+
+describe("formatDateTime", () => {
+  it("affiche l'heure de Paris (hiver UTC+1, été UTC+2)", () => {
+    expect(formatDateTime("2026-12-07T05:00:00Z")).toBe("lun. 7 déc. à 06:00");
+    expect(formatDateTime("2026-07-08T05:30:00Z")).toBe("mer. 8 juil. à 07:30");
   });
 });
