@@ -57,10 +57,11 @@ Prompts prêts à l'emploi : `docs/missions/phase-1.md`.
 - [ ] Rappels (notification « questionnaire du matin ») — à étudier après P3-M4
 
 ## Phase 4 — Intelligence (janv.) — D37
-- [ ] `SCIENCE.md` : formules et sources
+- [x] `SCIENCE.md` : formules et sources (D41) — décisions ouvertes O1–O11 à trancher
+- [ ] Coach : modèle gratuit Gemini Flash / Groq (D40)
 - [ ] `src/engine/` : métriques d'entraînement (charge, forme/fatigue…) + tests
 - [ ] Vue « état de forme » (score calculé par `engine/`, remplace les valeurs « démo » de D16)
-- [ ] **Coach IA en chat**, réponses en temps réel (API Claude), accessible depuis Aujourd'hui (D37)
+- [ ] **Coach IA en chat**, réponses en temps réel (Gemini Flash, D40), accessible depuis Aujourd'hui (D37)
 - [ ] Analyse IA de chaque séance : données + journal (`session_analysis`, D20)
 
 ## Phase 5 — Utilisation (fév.–avril)

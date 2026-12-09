@@ -19,7 +19,7 @@ Dernière mise à jour : 2026-12-07 (Claude Code, P3-M3)
 | Montre Garmin | ⚠️ **en panne (chargeur cassé)** depuis ~26/11 : sorties sur Strava uniquement (D36) |
 | PWA | ✅ servie en ligne ; reste l'installation sur l'iPhone (P3-M4) |
 | Build local | ⚠️ `npm run build` échoue sur le Mac (Google Fonts injoignable par next/font, même sur `main` avant P3-M3) ; le build Vercel passe |
-| Coach IA (chat) | ❌ phase 4 (D37) |
+| Coach IA (chat) | 🟡 phase 4 : `SCIENCE.md` écrit (D41), modèle choisi Gemini Flash gratuit (D40) |
 
 ## Prochaine action
 1. **Roméo** : la section suivante (surtout l'installation sur l'iPhone).
@@ -29,6 +29,8 @@ Dernière mise à jour : 2026-12-07 (Claude Code, P3-M3)
 - [ ] **Sur l'iPhone** (P3-M4) : Safari → https://target-42.vercel.app → se connecter → Partager → « Sur l'écran d'accueil ». Journal et questionnaire **en ligne uniquement** (D38).
 - [ ] Remplir le **ressenti du 10 km du 20/11** (Séances → le 10 km → « Ajouter mon ressenti ») et l'ajouter en échéance passée (Échéances → Ajouter).
 - [ ] Remplacer le texte des instructions du projet Claude « QG-APP Marathon » (voir D34) et la description (Strava → Garmin, D13).
+- [ ] Créer une clé **Gemini** gratuite (aistudio.google.com → Get API key) et la coller dans Vercel → Settings → Environment Variables (`GOOGLE_GENERATIVE_AI_API_KEY`) — jamais dans un chat (D40).
+- [ ] Trancher les décisions ouvertes de `SCIENCE.md` (O1 échelle de douleur, O7 FCmax mesurée ?, O8 case « signes d'alerte ») avec le QG.
 - [ ] Commander le chargeur Garmin. En attendant : après chaque sortie, demander au QG « importe mes sorties Strava » (D36) ; le QG pousse le fichier, puis bouton « Synchroniser » (ou synchro du lendemain).
 - [ ] Fermer les onglets de terminal des sessions précédentes (dont « Compte en ligne », ancien mot de passe invalide).
 
