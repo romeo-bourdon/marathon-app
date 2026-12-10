@@ -41,14 +41,14 @@ isOneToOne: true
                   ]
                 },"athlete_profile": {
                   Row: {
-                    "goal_event_id": string | null,"hr_max": number,"hr_rest": number | null,"user_id": string,"zones": NonNullable<Json>
+                    "goal_event_id": string | null,"hr_max": number,"hr_rest": number | null,"science_params": Json,"user_id": string,"zones": NonNullable<Json>
                   }
                   ComputedFields: never
                   Insert: {
-                    "goal_event_id"?: string | null,"hr_max": number,"hr_rest"?: number | null,"user_id"?: string,"zones": NonNullable<Json>
+                    "goal_event_id"?: string | null,"hr_max": number,"hr_rest"?: number | null,"science_params"?: Json,"user_id"?: string,"zones": NonNullable<Json>
                   }
                   Update: {
-                    "goal_event_id"?: string | null,"hr_max"?: number,"hr_rest"?: number | null,"user_id"?: string,"zones"?: NonNullable<Json>
+                    "goal_event_id"?: string | null,"hr_max"?: number,"hr_rest"?: number | null,"science_params"?: Json,"user_id"?: string,"zones"?: NonNullable<Json>
                   }
                   Relationships: [
                     {
@@ -58,6 +58,20 @@ isOneToOne: false
       referencedRelation: "event"
       referencedColumns: ["id"]
     }
+                  ]
+                },"coach_message": {
+                  Row: {
+                    "content": string,"created_at": string,"id": string,"role": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "content": string,"created_at"?: string,"id"?: string,"role": string,"user_id"?: string
+                  }
+                  Update: {
+                    "content"?: string,"created_at"?: string,"id"?: string,"role"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"daily_checkin": {
                   Row: {
@@ -95,14 +109,14 @@ isOneToOne: false
                   ]
                 },"journal_entry": {
                   Row: {
-                    "activity_id": string | null,"comment": string | null,"created_at": string,"feeling": number | null,"id": string,"pain": number | null,"pain_note": string | null,"planned_session_id": string | null,"rpe": number | null,"updated_at": string,"user_id": string
+                    "activity_id": string | null,"comment": string | null,"created_at": string,"feeling": number | null,"id": string,"pain": number | null,"pain_note": string | null,"planned_session_id": string | null,"red_flags": string[],"rpe": number | null,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "activity_id"?: string | null,"comment"?: string | null,"created_at"?: string,"feeling"?: number | null,"id"?: string,"pain"?: number | null,"pain_note"?: string | null,"planned_session_id"?: string | null,"rpe"?: number | null,"updated_at"?: string,"user_id"?: string
+                    "activity_id"?: string | null,"comment"?: string | null,"created_at"?: string,"feeling"?: number | null,"id"?: string,"pain"?: number | null,"pain_note"?: string | null,"planned_session_id"?: string | null,"red_flags"?: string[],"rpe"?: number | null,"updated_at"?: string,"user_id"?: string
                   }
                   Update: {
-                    "activity_id"?: string | null,"comment"?: string | null,"created_at"?: string,"feeling"?: number | null,"id"?: string,"pain"?: number | null,"pain_note"?: string | null,"planned_session_id"?: string | null,"rpe"?: number | null,"updated_at"?: string,"user_id"?: string
+                    "activity_id"?: string | null,"comment"?: string | null,"created_at"?: string,"feeling"?: number | null,"id"?: string,"pain"?: number | null,"pain_note"?: string | null,"planned_session_id"?: string | null,"red_flags"?: string[],"rpe"?: number | null,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {

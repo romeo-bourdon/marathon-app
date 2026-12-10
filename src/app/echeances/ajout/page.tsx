@@ -12,7 +12,7 @@ import { EventsView } from "../events-view";
 export default function AddEventPage({ searchParams }: PageProps<"/echeances/ajout">) {
   return (
     <>
-      <AppNav current="/echeances" />
+      <AppNav current="/donnees" />
       <Suspense fallback={null}>
         <Form searchParams={searchParams} />
       </Suspense>

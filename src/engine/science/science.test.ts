@@ -271,3 +271,65 @@ describe("alertes", () => {
     expect(alerts({ ...empty, runs })).toEqual([]);
   });
 });
+
+import { readinessVerdict, scienceSnapshot } from "./snapshot";
+
+describe("snapshot", () => {
+  it("assemble charge, PMC, forme, prédiction sans flux", () => {
+    const today = "2026-12-10";
+    const activities = Array.from({ length: 40 }, (_, i) => ({
+      id: `a${i}`,
+      date: addDays(today, -i * 2),
+      sport: "running",
+      distanceM: 10_000,
+      movingS: 3300,
+      elapsedS: 3400,
+      avgHr: 145,
+      rpe: i % 2 ? 3 : null,
+      pain: null,
+      redFlags: [],
+      comment: null,
+      plannedType: "ef",
+    }));
+    const s = scienceSnapshot({
+      today,
+      start: "2026-09-01",
+      activities,
+      checkins: [],
+      nights: [],
+      race: { distanceM: 10_000, timeS: 2397, date: "2026-11-20", name: "10 km" },
+      targetS: 12600,
+      phase: null,
+    });
+    expect(s.pmcToday!.ctl).toBeGreaterThan(0);
+    expect(s.imputedShare42).toBeGreaterThan(0);
+    expect(s.prediction!.vdot).toBeCloseTo(52, 0);
+    expect(s.prediction!.K).toBeCloseTo(35, 0);
+    expect(s.readiness.insufficient).toBe(true);
+    expect(readinessVerdict(s.readiness)).toMatch(/Calibration/);
+  });
+});
+
+import { pmcChart } from "./chart";
+describe("graphique PMC", () => {
+  it("bornes et zéro", () => {
+    const c = pmcChart([
+      { date: "a", ctl: 0, atl: 0, tsb: 0 },
+      { date: "b", ctl: 10, atl: 50, tsb: -40 },
+    ])!;
+    expect(c.max).toBe(50);
+    expect(c.min).toBe(-40);
+    expect(c.ctl.split(" ")).toHaveLength(2);
+    expect(c.zeroY).toBeCloseTo(55.6, 0);
+  });
+});
+
+import { validateOverride } from "./params";
+describe("réglages", () => {
+  it("valide les clés et les types", () => {
+    expect(validateOverride({ athlete: { hrMax: 192, lthr: null }, srpe: { defaultRpeByType: { trail: 5 } } })).toEqual([]);
+    expect(validateOverride({ athlete: { hrMax: "190" } })).toEqual(["athlete.hrMax : nombre attendu"]);
+    expect(validateOverride({ foo: 1 })).toEqual(["foo : paramètre inconnu"]);
+    expect(validateOverride([])).toHaveLength(1);
+  });
+});

@@ -143,6 +143,9 @@ export const DEFAULT_SCIENCE_PARAMS: ScienceParams = {
       fractionne: 8,
       course: 9,
       football: 5,
+      soccer: 5,
+      cycling: 3,
+      walking: 1,
     },
     defaultRpe: 3,
   },
@@ -235,4 +238,29 @@ function merge<T>(base: T, over: unknown): T {
 /** Paramètres par défaut surchargés (fusion profonde). Une valeur absente garde son défaut. */
 export function withParams(override: ScienceParamsOverride | null | undefined, base = DEFAULT_SCIENCE_PARAMS): ScienceParams {
   return merge(base, override ?? {});
+}
+
+/**
+ * Vérifie une surcharge saisie à la main : clés connues et types identiques aux défauts
+ * (un nombre fini là où il y a un nombre ; `lthr` accepte null). Renvoie la liste des erreurs.
+ */
+export function validateOverride(over: unknown, base: unknown = DEFAULT_SCIENCE_PARAMS, path = ""): string[] {
+  if (!isPlainObject(over)) return [`${path || "racine"} : un objet { … } est attendu`];
+  const errors: string[] = [];
+  const b = base as Record<string, unknown>;
+  for (const [k, v] of Object.entries(over)) {
+    const here = path ? `${path}.${k}` : k;
+    const isOpenMap = path === "srpe.defaultRpeByType";
+    if (!(k in b) && !isOpenMap) {
+      errors.push(`${here} : paramètre inconnu`);
+      continue;
+    }
+    const ref = isOpenMap ? 0 : b[k];
+    if (here === "athlete.lthr" && v === null) continue;
+    if (isPlainObject(ref)) errors.push(...validateOverride(v, ref, here));
+    else if (typeof ref === "number" || ref === null) {
+      if (typeof v !== "number" || !Number.isFinite(v)) errors.push(`${here} : nombre attendu`);
+    } else if (typeof v !== typeof ref) errors.push(`${here} : type attendu ${typeof ref}`);
+  }
+  return errors;
 }

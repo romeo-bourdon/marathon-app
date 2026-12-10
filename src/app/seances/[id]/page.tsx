@@ -232,7 +232,7 @@ function Feeling({ journal }: { journal: JournalAnswers }) {
           ))}
         </div>
       )}
-      {journal.pain && <p className="text-body-sm text-text-muted">Douleur (Achille) : {journal.pain}/5</p>}
+      {journal.pain !== null && <p className="text-body-sm text-text-muted">Douleur (Achille) : {journal.pain}/10</p>}
       {journal.comment && <blockquote className="rounded-md bg-surface-raised p-3.5 text-body-sm text-text italic">{journal.comment}</blockquote>}
     </div>
   );

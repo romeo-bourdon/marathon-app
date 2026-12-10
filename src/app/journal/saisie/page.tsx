@@ -15,7 +15,7 @@ import { parseReturnPath, parseUuid } from "@/lib/form";
 import { formatDate, formatDistance, formatPacePerKm, formatSport } from "@/lib/format";
 import { TYPE_LABELS } from "@/planner/plan";
 import { saveJournalAction } from "../actions";
-import { FEELING_WORDS } from "../fields";
+import { FEELING_WORDS, PainScale, RedFlagsField, RPE_WORDS } from "../fields";
 import { JournalView } from "../journal-view";
 
 /** Saisie après séance (D20) : ?activity=<id> (séance réalisée) ou ?session=<id> (séance non faite : raison de l'écart). */
@@ -97,21 +97,22 @@ async function Form({ searchParams }: { searchParams: PageProps<"/journal/saisie
             </p>
           )}
           <ScaleInput legend="Ressenti" name="feeling" lowLabel="Épuisé" highLabel="Excellent" words={FEELING_WORDS} defaultValue={journal?.feeling ?? deviceFeel ?? undefined} />
-          <ScaleInput legend="Effort perçu (RPE)" name="rpe" max={10} lowLabel="Très facile" highLabel="Maximal" defaultValue={journal?.rpe ?? deviceRpe ?? undefined} />
-          <ScaleInput legend="Douleur (Achille)" name="pain" lowLabel="Aucune" highLabel="Forte" defaultValue={journal?.pain ?? undefined} />
+          <ScaleInput legend="Effort perçu (RPE, toute la séance)" name="rpe" max={10} lowLabel="Très très facile" highLabel="Maximal" words={RPE_WORDS} defaultValue={journal?.rpe ?? deviceRpe ?? undefined} />
+          <PainScale legend="Douleur (Achille) pendant ou juste après" defaultValue={journal?.pain} />
           <TextField
             id="comment"
             name="comment"
-            label="Commentaire"
-            hint="Écris à chaud : ce qui a marché, ce qui a coincé."
+            label="Ce que je ressens"
+            hint="Jambes, souffle, tête, allure, contexte : écris à chaud, le coach le lira."
             multiline
             maxLength={2000}
             defaultValue={journal?.comment ?? ""}
           />
+          <RedFlagsField checked={journal?.redFlags} />
         </>
       ) : (
         <>
-          <ScaleInput legend="Douleur (Achille)" name="pain" lowLabel="Aucune" highLabel="Forte" defaultValue={journal?.pain ?? undefined} />
+          <PainScale defaultValue={journal?.pain} />
           <TextField
             id="comment"
             name="comment"

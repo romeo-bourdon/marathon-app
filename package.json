@@ -21,9 +21,12 @@
     "cloud:copy": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local --import ./scripts/register-paths.mjs scripts/cloud-copy.ts"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.137",
+    "@ai-sdk/groq": "^4.0.94",
     "@garmin/fitsdk": "^21.221.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.0",
+    "ai": "^7.1.4",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

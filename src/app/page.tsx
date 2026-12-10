@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { AppNav } from "@/components/ui/app-nav";
 import { Card } from "@/components/ui/card";
-import { Chip, DemoChip } from "@/components/ui/chip";
+import { Chip } from "@/components/ui/chip";
 import { SESSION_TYPE_TONE } from "@/components/ui/session-type";
 import { ScoreCard } from "@/components/ui/score-card";
 import { SessionCard } from "@/components/ui/session-card";
@@ -11,7 +11,10 @@ import { StatusBand } from "@/components/ui/status-band";
 import { TrendChart } from "@/components/ui/trend-chart";
 import { WeekChart } from "@/components/ui/week-chart";
 import { WEEK_STATUS_CHIP } from "@/components/ui/week-status";
-import { getActivities, getFormDemo, getLastSuccessfulSync, getLatestCheckin, getPlanStart, getRace, getSessions, getWellness } from "@/db/repository";
+import { getActivities, getLastSuccessfulSync, getLatestCheckin, getPlanStart, getRace, getSessions, getWellness } from "@/db/repository";
+import { getScienceInputs, getScienceParams } from "@/db/science";
+import { readinessVerdict, scienceSnapshot } from "@/engine/science/snapshot";
+import { AlertsCard, LIGHT_STATUS } from "@/components/ui/alerts-card";
 import { barHeightsPct, niceScaleMax } from "@/engine/chart";
 import { EASY_FOCUS_DAYS, easyRunFocus } from "@/engine/endurance";
 import { cappedPct, planProgressPct } from "@/engine/progress";
@@ -81,8 +84,10 @@ async function Today() {
   // Séance du jour (règle « jour de repos » → prochaine séance)
   const focus = dayFocus(sessions, today);
 
-  // Forme : score démo (D16), mesures réelles
-  const form = getFormDemo();
+  // Forme et alertes : moteur scientifique (D41, D42), sans flux pour rester rapide
+  const { params } = await getScienceParams();
+  const sci = scienceSnapshot(await getScienceInputs(today, { targetS: race.targetTimeSec, phase: summary.phase.id }), params);
+  const r = sci.readiness;
   const w = latestWellness(wellness, today);
   const freshCheckin = checkin && checkin.date >= addDays(today, -2) ? checkin : null;
 
@@ -131,6 +136,12 @@ async function Today() {
             />
           </div>
 
+          {sci.alerts.length > 0 && (
+            <div className="lg:col-span-6">
+              <AlertsCard alerts={sci.alerts} />
+            </div>
+          )}
+
           <div className="lg:col-span-2">
             {focus.kind === "none" ? (
               <SessionCard variant="rest" label="Séance du jour" title="Plan terminé" note="Plus aucune séance prévue." />
@@ -164,15 +175,21 @@ async function Today() {
           <div className="lg:col-span-2">
             <ScoreCard
               label="Forme"
-              score={form.score}
-              status={form.status}
-              verdict={form.verdict}
-              badge={<DemoChip />}
+              score={r.score}
+              status={r.light ? LIGHT_STATUS[r.light] : undefined}
+              verdict={readinessVerdict(r)}
+              badge={
+                r.calibration.calibrating ? (
+                  <Chip>calibration</Chip>
+                ) : (
+                  <span className="text-caption text-text-subtle">couverture {Math.round(r.coverage * 100)}{NBSP}%</span>
+                )
+              }
               stats={[
                 { label: "VFC", unit: "ms", value: w.hrvMs === null ? "—" : String(Math.round(w.hrvMs)) },
                 { label: "FC repos", value: w.restingHr === null ? "—" : String(w.restingHr) },
                 { label: "sommeil", value: w.sleepS === null ? "—" : formatDurationApprox(w.sleepS) },
-                { label: "douleur", value: freshCheckin?.pain ? `${freshCheckin.pain}/5` : "—" },
+                { label: "douleur", value: freshCheckin?.pain != null ? `${freshCheckin.pain}/10` : "—" },
               ]}
               questionnaire={{
                 href: "/journal/matin",

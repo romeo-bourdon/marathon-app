@@ -4,7 +4,9 @@
 > **À mettre à jour à la fin de chaque session** (commande `/cloture`). C'est la mémoire courte du projet :
 > l'historique complet est dans `DECISIONS.md` et `ROADMAP.md`.
 
-Dernière mise à jour : 2026-12-07 (Claude Code, P3-M3)
+Dernière mise à jour : 2026-12-10 (QG)
+
+> **10/12** : moteur scientifique sur `main` (`src/engine/science/`, D42). Écrans Données, Réglages, Coach et migration sur la branche **`p4-science-ui`** (D43), **pas encore fusionnée** : il faut d'abord appliquer la migration en ligne. Jusqu'au 21/12 : code par Antigravity, journal dans `NOTES.md`.
 
 ## En une phrase
 **L'app est en ligne et se synchronise seule** : https://target-42.vercel.app (D38, D39). Le Mac n'est plus nécessaire. Prochaines étapes : l'installer sur l'iPhone et s'en servir chaque jour (P3-M4), accès tuteur (P3-M5), puis le **coach IA en chat** (objectif final).

@@ -40,3 +40,9 @@ export const ZONES: TrainingZones = {
   fractionne: { pace: { min: 235, max: 245 }, hr: hr(91, 97) }, // 173–184
   course: { pace: { min: 295, max: 300 }, hr: hr(82, 88) }, // 156–167
 };
+
+// Performances de référence réelles (prédiction, SCIENCE §4) : complétées par les échéances passées avec résultat.
+export const REFERENCE_PERFORMANCES = [
+  { name: "5 km de référence", date: "2026-04-04", distanceM: 5_000, timeS: 18 * 60 + 51 },
+  { name: "10 km", date: "2026-11-20", distanceM: 10_000, timeS: 39 * 60 + 57 },
+];

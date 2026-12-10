@@ -6,14 +6,17 @@ type ScaleInputProps = {
   highLabel: string;
   defaultValue?: number;
   required?: boolean;
-  /** Nombre de niveaux : 5 (ressenti, questionnaire) ou 10 (RPE). */
+  /** Plus haut niveau : 5 (ressenti, questionnaire) ou 10 (RPE, douleur). */
   max?: 5 | 10;
+  /** Plus bas niveau : 1 (défaut) ou 0 (douleur 0–10, D42). */
+  min?: 0 | 1;
   /** Mot affiché sous la sélection, un par niveau (ex. Épuisé · Difficile · Correct · Bien · Excellent). */
   words?: string[];
 };
 
 // Mot sous la sélection : affiché quand le radio du même niveau est coché (CSS seul, sans JavaScript).
 const WORD_VISIBLE: Record<number, string> = {
+  0: "group-has-[input[value='0']:checked]:block",
   1: "group-has-[input[value='1']:checked]:block",
   2: "group-has-[input[value='2']:checked]:block",
   3: "group-has-[input[value='3']:checked]:block",
@@ -30,12 +33,12 @@ const WORD_VISIBLE: Record<number, string> = {
  * Échelle nommée 1–5 (ou 1–10 pour le RPE), à la place des emoji (DESIGN.md §2.7, §5) :
  * fieldset + radios natifs, segments ≥ 44 px sur téléphone (40 px sur PC), sélection en accent-ink.
  */
-export function ScaleInput({ legend, name, lowLabel, highLabel, defaultValue, required, max = 5, words }: ScaleInputProps) {
-  const values = Array.from({ length: max }, (_, i) => i + 1);
+export function ScaleInput({ legend, name, lowLabel, highLabel, defaultValue, required, max = 5, min = 1, words }: ScaleInputProps) {
+  const values = Array.from({ length: max - min + 1 }, (_, i) => i + min);
   return (
     <fieldset className="group flex flex-col gap-2">
       <legend className="mb-2 text-label text-text">{legend}</legend>
-      <div className={`grid ${max === 10 ? "grid-cols-10 gap-1" : "grid-cols-5 gap-1.5"}`}>
+      <div className={`grid ${values.length === 11 ? "grid-cols-11 gap-0.5" : max === 10 ? "grid-cols-10 gap-1" : "grid-cols-5 gap-1.5"}`}>
         {values.map((v) => (
           <label
             key={v}
@@ -43,9 +46,9 @@ export function ScaleInput({ legend, name, lowLabel, highLabel, defaultValue, re
           >
             <input type="radio" name={name} value={v} defaultChecked={defaultValue === v} required={required} className="sr-only" />
             {v}
-            {v === 1 && <span className="sr-only"> : {lowLabel}</span>}
+            {v === min && <span className="sr-only"> : {lowLabel}</span>}
             {v === max && <span className="sr-only"> : {highLabel}</span>}
-            {words?.[v - 1] && v !== 1 && v !== max && <span className="sr-only"> : {words[v - 1]}</span>}
+            {words?.[v - min] && v !== min && v !== max && <span className="sr-only"> : {words[v - min]}</span>}
           </label>
         ))}
       </div>
@@ -57,7 +60,7 @@ export function ScaleInput({ legend, name, lowLabel, highLabel, defaultValue, re
         <p className="text-body-sm font-semibold text-accent-ink" aria-hidden="true">
           {values.map((v) => (
             <span key={v} className={`hidden ${WORD_VISIBLE[v]}`}>
-              {words[v - 1]}
+              {words[v - min]}
             </span>
           ))}
         </p>

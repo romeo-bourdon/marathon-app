@@ -2,13 +2,14 @@ import Link from "next/link";
 import { BottomNav, type BottomNavItem } from "./bottom-nav";
 import { Icon } from "./icons";
 
-/** Les 5 destinations, dans le même ordre partout (DESIGN.md §3). */
+/** Les 6 destinations, dans le même ordre partout (DESIGN.md §3 ; D43 : Données et Coach, Échéances sous Données). */
 export const NAV_ITEMS: BottomNavItem[] = [
   { href: "/", label: "Aujourd'hui", icon: "today" },
   { href: "/plan", label: "Plan", icon: "plan" },
   { href: "/seances", label: "Séances", icon: "sessions" },
   { href: "/journal", label: "Journal", icon: "journal" },
-  { href: "/echeances", label: "Échéances", icon: "deadlines" },
+  { href: "/donnees", label: "Données", icon: "data" },
+  { href: "/coach", label: "Coach", icon: "coach" },
 ];
 
 type AppNavProps = {

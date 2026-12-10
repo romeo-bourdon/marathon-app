@@ -1,10 +1,15 @@
 // Lecture des champs de formulaire (server actions) : valeurs bornées, jamais de confiance dans le navigateur.
 
 /** Entier entre 1 et `max` ; null si vide ou hors échelle. */
-export function parseScale(value: FormDataEntryValue | null, max: number): number | null {
+export function parseScale(value: FormDataEntryValue | null, max: number, min = 1): number | null {
   if (typeof value !== "string" || value.trim() === "") return null;
   const n = Number(value);
-  return Number.isInteger(n) && n >= 1 && n <= max ? n : null;
+  return Number.isInteger(n) && n >= min && n <= max ? n : null;
+}
+
+/** Valeurs cochées d'une case multiple, limitées à une liste autorisée. */
+export function parseChoices<T extends string>(values: FormDataEntryValue[], allowed: readonly T[]): T[] {
+  return [...new Set(values.filter((v): v is T => typeof v === "string" && (allowed as readonly string[]).includes(v)))];
 }
 
 /** Texte nettoyé, tronqué à `maxLength` ; null si vide. */

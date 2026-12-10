@@ -11,6 +11,7 @@ import { FORM_DEMO } from "@/db/seed/mock/form";
 import { createSupabaseAdminClient } from "@/db/supabase/admin";
 import { createSupabaseServerClient } from "@/db/supabase/server";
 import type { ActivityRecord, Race } from "@/db/types";
+import { RED_FLAG_LABELS, type RedFlag } from "@/engine/science/alerts";
 import type { WellnessDay } from "@/engine/wellness";
 import type { EventRecord } from "@/planner/events";
 import { linkSessions } from "@/planner/sessions";
@@ -91,8 +92,11 @@ export async function getActivities(): Promise<ActivityRecord[]> {
 export interface JournalAnswers {
   feeling: number | null;
   rpe: number | null;
+  /** Douleur 0–10 (D42). */
   pain: number | null;
   comment: string | null;
+  /** Signes d'alerte cochés (A1). */
+  redFlags: RedFlag[];
 }
 
 /** Questionnaire du matin (une ligne par jour) : échelles 1–5 et note libre. */
@@ -116,13 +120,24 @@ export async function getCheckin(date: string): Promise<Checkin | null> {
   return data && { date: data.date, fatigue: data.fatigue, sleepQuality: data.sleep_quality, pain: data.pain, motivation: data.motivation, note: data.note };
 }
 
+type JournalCols = { feeling: number | null; rpe: number | null; pain: number | null; comment: string | null; red_flags?: string[] | null };
+
+function toAnswers(r: JournalCols): JournalAnswers {
+  const allowed = Object.keys(RED_FLAG_LABELS);
+  return { feeling: r.feeling, rpe: r.rpe, pain: r.pain, comment: r.comment, redFlags: (r.red_flags ?? []).filter((f): f is RedFlag => allowed.includes(f)) };
+}
+
+function fromAnswers(a: JournalAnswers) {
+  return { feeling: a.feeling, rpe: a.rpe, pain: a.pain, comment: a.comment, red_flags: a.redFlags };
+}
+
 /** Journal d'une activité ou d'une séance, ou null. */
 export async function getJournal(target: JournalTarget): Promise<JournalAnswers | null> {
   const supabase = await createSupabaseServerClient();
-  const query = supabase.from("journal_entry").select("feeling, rpe, pain, comment");
+  const query = supabase.from("journal_entry").select("feeling, rpe, pain, comment, red_flags");
   const { data, error } = await ("activityId" in target ? query.eq("activity_id", target.activityId) : query.eq("planned_session_id", target.sessionId)).maybeSingle();
   if (error) fail("journal", error);
-  return data;
+  return data && toAnswers(data);
 }
 
 export interface RecentJournalEntry {
@@ -140,7 +155,7 @@ export async function getRecentJournal(limit = 30): Promise<RecentJournalEntry[]
   const { data, error } = await supabase
     .from("journal_entry")
     .select(
-      `id, feeling, rpe, pain, comment, updated_at,
+      `id, feeling, rpe, pain, comment, red_flags, updated_at,
        activity (id, local_date, start_time, sport, distance_m, moving_time_s, avg_hr, avg_speed_mps, session_link (planned_session (id, type, title))),
        planned_session (id, date, type, title, distance_m)`,
     )
@@ -154,7 +169,7 @@ export async function getRecentJournal(limit = 30): Promise<RecentJournalEntry[]
     const s = asList(e.planned_session)[0] ?? null;
     return {
       id: e.id,
-      answers: { feeling: e.feeling, rpe: e.rpe, pain: e.pain, comment: e.comment },
+      answers: toAnswers(e),
       activity: a && { ...toActivityRecord(a), session: linkedSession },
       session: s && { id: s.id, date: s.date, type: s.type, title: s.title, distanceKm: s.distance_m / 1000 },
     };
@@ -249,8 +264,8 @@ export async function saveJournal(target: JournalTarget, answers: JournalAnswers
   const table = supabase.from("journal_entry");
   const { error } =
     "activityId" in target
-      ? await table.upsert({ activity_id: target.activityId, ...answers }, { onConflict: "activity_id" })
-      : await table.upsert({ planned_session_id: target.sessionId, ...answers }, { onConflict: "planned_session_id" });
+      ? await table.upsert({ activity_id: target.activityId, ...fromAnswers(answers) }, { onConflict: "activity_id" })
+      : await table.upsert({ planned_session_id: target.sessionId, ...fromAnswers(answers) }, { onConflict: "planned_session_id" });
   if (error) throw new Error(`Écriture impossible (journal) : ${error.message}`);
 }
 
@@ -272,7 +287,7 @@ export async function getActivityDetail(id: string): Promise<ActivityDetail | nu
   const { data, error } = await supabase
     .from("activity")
     .select(
-      "id, source, local_date, start_time, sport, distance_m, moving_time_s, avg_hr, avg_speed_mps, elevation_gain_m, device_feel, device_rpe, journal_entry (feeling, rpe, pain, comment), activity_stream (time_s, distance_m, hr, cadence)",
+      "id, source, local_date, start_time, sport, distance_m, moving_time_s, avg_hr, avg_speed_mps, elevation_gain_m, device_feel, device_rpe, journal_entry (feeling, rpe, pain, comment, red_flags), activity_stream (time_s, distance_m, hr, cadence)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -284,7 +299,7 @@ export async function getActivityDetail(id: string): Promise<ActivityDetail | nu
     activity: toActivityRecord(data),
     source: data.source,
     elevationGainM: data.elevation_gain_m,
-    journal: journal && { feeling: journal.feeling, rpe: journal.rpe, pain: journal.pain, comment: journal.comment },
+    journal: journal && toAnswers(journal),
     deviceFeel: data.device_feel,
     deviceRpe: data.device_rpe,
     stream: stream && {

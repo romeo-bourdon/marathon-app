@@ -65,10 +65,10 @@ export async function JournalView() {
 
 function CheckinSummary({ checkin }: { checkin: Checkin }) {
   const items = [
-    { label: "Fatigue", value: checkin.fatigue },
-    { label: "Sommeil", value: checkin.sleepQuality },
-    { label: "Douleur", value: checkin.pain },
-    { label: "Motivation", value: checkin.motivation },
+    { label: "Fatigue", value: checkin.fatigue, max: 5 },
+    { label: "Sommeil", value: checkin.sleepQuality, max: 5 },
+    { label: "Douleur", value: checkin.pain, max: 10 },
+    { label: "Motivation", value: checkin.motivation, max: 5 },
   ];
   return (
     <div className="flex flex-col gap-4">
@@ -76,7 +76,7 @@ function CheckinSummary({ checkin }: { checkin: Checkin }) {
         {items.map((i) => (
           <div key={i.label} className="flex flex-col">
             <dt className="order-2 text-caption text-text-subtle">{i.label}</dt>
-            <dd className="order-1 font-display text-num-sm text-text tabular-nums">{i.value ? `${i.value}/5` : "—"}</dd>
+            <dd className="order-1 font-display text-num-sm text-text tabular-nums">{i.value !== null ? `${i.value}/${i.max}` : "—"}</dd>
           </div>
         ))}
       </dl>
@@ -131,7 +131,7 @@ function EntryCard({ entry }: { entry: RecentJournalEntry }) {
           <p className="flex items-baseline gap-2">
             <span className="text-micro text-text-subtle uppercase">RPE</span>
             <span className="font-display text-num-sm text-text tabular-nums">{answers.rpe}/10</span>
-            {answers.pain && <span className="ml-auto text-caption text-text-muted">Douleur (Achille) {answers.pain}/5</span>}
+            {answers.pain !== null && <span className="ml-auto text-caption text-text-muted">Douleur (Achille) {answers.pain}/10</span>}
           </p>
           <div className="grid grid-cols-10 gap-1" aria-hidden="true">
             {Array.from({ length: 10 }, (_, i) => (
