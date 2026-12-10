@@ -22,8 +22,8 @@ export const PROJECT_START = "2026-04-04";
 // ~40-50 km/semaine et sortie longue déjà à 22 km, donc au-dessus des premières semaines prévues.
 export const PLAN_START = "2026-09-21";
 
-// FC max 185 bpm : la même valeur que celle utilisée pour les zones Strava de l'athlète.
-export const HR_MAX = 185;
+// FC max 190 bpm, mesurée (D42). Le moteur scientifique lit la sienne dans src/engine/science/params.ts.
+export const HR_MAX = 190;
 
 /** Fourchette de FC en % de la FC max → bpm. */
 function hr(minPct: number, maxPct: number): Range {
@@ -32,11 +32,11 @@ function hr(minPct: number, maxPct: number): Range {
 
 // Zones d'allure (s/km) et de fréquence cardiaque (% FC max → bpm).
 export const ZONES: TrainingZones = {
-  recup: { pace: { min: 370, max: 395 }, hr: hr(62, 71) }, // 115–131
-  ef: { pace: { min: 345, max: 370 }, hr: hr(69, 77) }, // 128–142
-  "sortie-longue": { pace: { min: 340, max: 360 }, hr: hr(71, 78) }, // 131–144
-  allure: { pace: { min: 293, max: 300 }, hr: hr(82, 86) }, // 152–159
-  seuil: { pace: { min: 270, max: 280 }, hr: hr(87, 91) }, // 161–168
-  fractionne: { pace: { min: 235, max: 245 }, hr: hr(91, 97) }, // 168–179
-  course: { pace: { min: 295, max: 300 }, hr: hr(82, 88) }, // 152–163
+  recup: { pace: { min: 370, max: 395 }, hr: hr(62, 71) }, // 118–135
+  ef: { pace: { min: 345, max: 370 }, hr: hr(69, 77) }, // 131–146
+  "sortie-longue": { pace: { min: 340, max: 360 }, hr: hr(71, 78) }, // 135–148
+  allure: { pace: { min: 293, max: 300 }, hr: hr(82, 86) }, // 156–163
+  seuil: { pace: { min: 270, max: 280 }, hr: hr(87, 91) }, // 165–173
+  fractionne: { pace: { min: 235, max: 245 }, hr: hr(91, 97) }, // 173–184
+  course: { pace: { min: 295, max: 300 }, hr: hr(82, 88) }, // 156–167
 };

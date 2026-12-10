@@ -11,6 +11,8 @@ Pour Target 42, le socle scientifique tient en une hiérarchie simple. La **char
 
 Légende des niveaux de preuve utilisée partout : **[Publié]** = étude à comité de lecture ou recommandation institutionnelle ; **[Convention]** = pratique de coach ou d'éditeur (TrainingPeaks, Friel, Daniels) sans validation propre ; **[Conception]** = choix d'ingénierie proposé pour Target 42 ; **[À vérifier]** = valeur reprise d'une source secondaire, non contrôlée sur l'original.
 
+> **Mise à jour D42 (10/12/2026)** : FC max = **190** (mesurée) ; douleur sur **0–10** (seuils : matin ≥ 6 rouge, ≥ 4 ou habituel + 2 orange ; après séance > 5 attention, ≥ 7 fort) ; 3 cases « signes d'alerte » + ressenti libre au journal ; O2–O5 tranchés. Les exemples chiffrés plus bas gardent FC max 185 (calculs d'origine). Toutes les constantes vivent dans `src/engine/science/params.ts`.
+
 ## Les données réelles de Roméo imposent la sRPE comme socle
 
 Avant les formules, il faut regarder ce que les données permettent vraiment. Les faits suivants viennent du dépôt, pas des notes de recherche :
