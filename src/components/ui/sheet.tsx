@@ -43,7 +43,7 @@ export function Sheet({ title, closeHref, action, submitLabel, children, backgro
             </h1>
           </header>
           <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-page-x py-6 lg:px-8">{children}</div>
-          <div className="shrink-0 border-t-(length:--border-hairline) border-line bg-surface/95 px-page-x py-4 lg:px-8">
+          <div className="shrink-0 border-t-(length:--border-hairline) border-line bg-surface/95 px-page-x pt-4 pb-[calc(var(--space-4)+env(safe-area-inset-bottom))] lg:px-8 lg:pb-4">
             <Button type="submit" className="w-full">
               {submitLabel}
             </Button>

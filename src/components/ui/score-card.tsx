@@ -57,7 +57,7 @@ export function ScoreCard({ label, score, status, verdict, stats, questionnaire,
       <div className="flex flex-col">
         <div className="flex items-center gap-4.5">
           {score !== null && <Gauge score={score} status={status} />}
-          <div className="flex flex-col items-start gap-1.5">
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
             {status && <Chip tone={status.tone === "neutral" ? "neutral" : status.tone}>{status.word}</Chip>}
             <p className="text-body-sm text-text-muted">{verdict}</p>
           </div>

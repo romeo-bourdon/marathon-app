@@ -26,6 +26,7 @@ L'app est en ligne (https://target-42.vercel.app) dans sa version de début déc
 4. Remettre la montre en service, y compris la nuit (VFC, sommeil).
 
 ## Points ouverts
+- **Copie du Mac** (« Application marathon ») : les corrections d'écran du 15/12 qui n'y étaient pas commitées sont reprises dans cette branche. Ne pas les recommiter depuis le Mac.
 - **Course objectif** : l'app vise le 18/04/2027 ; dans une discussion précédente, Annecy était donné aux 24 et 25/04/2027 et Roméo n'a pas de dossard (liste d'attente). Genève (09/05/2027) avait été suggéré, sans réponse. Changer de course décale le plan.
 - **Plan trop haut** : ~15 km/semaine depuis le 7 décembre, contre 52 km prévus en S14 avec 25 km de sortie longue. À recaler.
 - P3-M5 (accès tuteur en lecture seule) et rappel du questionnaire : pas commencés.

@@ -31,7 +31,7 @@ export function BottomNav({ items, current, position = "fixed" }: BottomNavProps
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`focus-ring flex min-h-(--touch-min) flex-1 flex-col items-center justify-center gap-1 text-nav transition-colors duration-(--motion-fast) ease-out motion-reduce:transition-none ${
+                className={`focus-ring flex min-h-(--touch-min) flex-1 flex-col items-center justify-center gap-1 px-0.5 whitespace-nowrap text-nav transition-colors duration-(--motion-fast) ease-out motion-reduce:transition-none ${
                   active ? "text-accent-ink" : "text-text-subtle hover:text-text"
                 }`}
               >

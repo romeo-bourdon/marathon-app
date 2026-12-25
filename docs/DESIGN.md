@@ -39,7 +39,7 @@ Statut : ✅ validé (2026-11-14, D24). Version du design system : **v2.1 « Cor
 Entre 768 et 1023 px (tablette, non ciblée), on applique la grille PC sur 2 colonnes.
 Les points de rupture sont ceux de Tailwind : `md` = 768, `lg` = 1024.
 
-**Navigation (5 destinations, même ordre partout)** : Aujourd'hui (`/`) · Plan (`/plan`) · Séances (`/seances`) · Journal (`/journal`) · Échéances (`/echeances`). Le coach (phase 3) sera accessible depuis Aujourd'hui, pas comme 6ᵉ onglet. Le tuteur voit les mêmes écrans, sans les actions d'écriture.
+**Navigation (6 destinations, même ordre partout, D43)** : Aujourd'hui (`/`) · Plan (`/plan`) · Séances (`/seances`) · Journal (`/journal`) · Données (`/donnees`) · Coach (`/coach`). Échéances (`/echeances`) est accessible depuis Données ; le coach l'est aussi depuis Aujourd'hui. Le tuteur voit les mêmes écrans, sans les actions d'écriture.
 
 ## 4. Tokens
 

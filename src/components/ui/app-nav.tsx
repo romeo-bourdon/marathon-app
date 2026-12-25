@@ -25,7 +25,7 @@ type AppNavProps = {
 /**
  * Navigation responsive (DESIGN.md §3, §5) : un seul composant.
  * Téléphone : en-tête compact 56 px (logo + aside) et barre d'onglets en bas.
- * PC (≥ 1024 px) : en-tête collant 56 px, logo à gauche et 5 pilules à droite (active = fond text).
+ * PC (≥ 1024 px) : en-tête collant 56 px, logo à gauche et 6 pilules à droite (active = fond text).
  */
 export function AppNav({ current, items = NAV_ITEMS, aside, position = "fixed" }: AppNavProps) {
   return (
@@ -35,7 +35,7 @@ export function AppNav({ current, items = NAV_ITEMS, aside, position = "fixed" }
           position === "fixed" ? "sticky top-0 z-20" : ""
         }`}
       >
-        <Link href="/" className="focus-ring flex items-center gap-2 rounded-md text-text">
+        <Link href="/" className="focus-ring flex min-h-(--touch-min) items-center gap-2 rounded-md text-text">
           <span className="grid size-8 place-items-center rounded-md bg-accent text-on-accent">
             <Icon name="today" className="size-4.5" />
           </span>

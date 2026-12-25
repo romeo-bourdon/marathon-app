@@ -35,14 +35,17 @@ const WORD_VISIBLE: Record<number, string> = {
  */
 export function ScaleInput({ legend, name, lowLabel, highLabel, defaultValue, required, max = 5, min = 1, words }: ScaleInputProps) {
   const values = Array.from({ length: max - min + 1 }, (_, i) => i + min);
+  const compact = values.length >= 10;
   return (
-    <fieldset className="group flex flex-col gap-2">
+    <fieldset className="group flex min-w-0 flex-col gap-2">
       <legend className="mb-2 text-label text-text">{legend}</legend>
-      <div className={`grid ${values.length === 11 ? "grid-cols-11 gap-0.5" : max === 10 ? "grid-cols-10 gap-1" : "grid-cols-5 gap-1.5"}`}>
+      <div className={`grid ${values.length === 11 ? "grid-cols-11 gap-0.5 lg:gap-1" : max === 10 ? "grid-cols-10 gap-1" : "grid-cols-5 gap-1.5"}`}>
         {values.map((v) => (
           <label
             key={v}
-            className="flex min-h-(--touch-min) cursor-pointer items-center justify-center rounded-md bg-surface-raised font-display text-num-sm text-text-muted tabular-nums transition-colors duration-(--motion-fast) ease-out motion-reduce:transition-none hover:text-text has-checked:bg-accent-ink has-checked:text-on-accent has-focus-visible:outline-(length:--border-focus) has-focus-visible:outline-offset-2 has-focus-visible:outline-focus-ring lg:min-h-10"
+            className={`flex min-h-(--touch-min) min-w-0 cursor-pointer items-center justify-center bg-surface-raised font-display text-num-sm leading-none text-text-muted tabular-nums transition-colors duration-(--motion-fast) ease-out motion-reduce:transition-none hover:text-text has-checked:bg-accent-ink has-checked:text-on-accent has-focus-visible:outline-(length:--border-focus) has-focus-visible:outline-offset-2 has-focus-visible:outline-focus-ring lg:min-h-10 ${
+              compact ? "rounded-sm" : "rounded-ctl"
+            }`}
           >
             <input type="radio" name={name} value={v} defaultChecked={defaultValue === v} required={required} className="sr-only" />
             {v}
@@ -52,9 +55,9 @@ export function ScaleInput({ legend, name, lowLabel, highLabel, defaultValue, re
           </label>
         ))}
       </div>
-      <div className="flex justify-between text-caption text-text-subtle" aria-hidden="true">
+      <div className="flex justify-between gap-2 text-caption text-text-subtle" aria-hidden="true">
         <span>{lowLabel}</span>
-        <span>{highLabel}</span>
+        <span className="text-right">{highLabel}</span>
       </div>
       {words && (
         <p className="text-body-sm font-semibold text-accent-ink" aria-hidden="true">

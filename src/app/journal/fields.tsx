@@ -42,15 +42,18 @@ export function PainScale({ defaultValue, legend = "Douleur (Achille)", required
 /** 3 cases « signes d'alerte » (A1). Une case cochée → l'app ne dit qu'une chose : consulter. */
 export function RedFlagsField({ checked = [] }: { checked?: RedFlag[] }) {
   return (
-    <fieldset className="flex flex-col gap-2 rounded-md border-(length:--border-hairline) border-line p-3.5">
+    <fieldset className="flex min-w-0 flex-col gap-1.5 rounded-md border-(length:--border-hairline) border-line p-3.5">
       <legend className="px-1 text-label text-text">Signes d&apos;alerte (rare)</legend>
       {(Object.keys(RED_FLAG_LABELS) as RedFlag[]).map((k) => (
-        <label key={k} className="flex min-h-(--touch-min) cursor-pointer items-center gap-3 text-body-sm text-text">
-          <input type="checkbox" name="redFlags" value={k} defaultChecked={checked.includes(k)} className="size-5 accent-(--color-alert)" />
-          {RED_FLAG_LABELS[k]}
+        <label
+          key={k}
+          className="-mx-2 flex min-h-(--touch-min) cursor-pointer items-center gap-3 rounded-ctl px-2 py-1.5 text-body-sm text-text transition-colors duration-(--motion-fast) ease-out motion-reduce:transition-none has-checked:bg-alert-soft"
+        >
+          <input type="checkbox" name="redFlags" value={k} defaultChecked={checked.includes(k)} className="focus-ring size-5 shrink-0 accent-alert" />
+          <span className="min-w-0">{RED_FLAG_LABELS[k]}</span>
         </label>
       ))}
-      <p className="text-caption text-text-subtle">Si tu coches une case : arrête de courir et consulte rapidement.</p>
+      <p className="mt-1 text-caption text-text-subtle">Si tu coches une case : arrête de courir et consulte rapidement.</p>
     </fieldset>
   );
 }

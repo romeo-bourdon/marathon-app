@@ -185,7 +185,7 @@ async function Today() {
                 r.calibration.calibrating ? (
                   <Chip>calibration</Chip>
                 ) : (
-                  <span className="text-caption text-text-subtle">couverture {Math.round(r.coverage * 100)}{NBSP}%</span>
+                  <span className="shrink-0 whitespace-nowrap text-caption text-text-subtle">couverture {Math.round(r.coverage * 100)}{NBSP}%</span>
                 )
               }
               stats={[

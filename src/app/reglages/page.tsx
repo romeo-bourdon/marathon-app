@@ -5,6 +5,7 @@ import { AppNav } from "@/components/ui/app-nav";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
+import { Icon } from "@/components/ui/icons";
 import { getScienceParams } from "@/db/science";
 import { DEFAULT_SCIENCE_PARAMS } from "@/engine/science/params";
 import { TextField } from "@/components/ui/text-field";
@@ -26,11 +27,15 @@ async function Settings({ searchParams }: { searchParams: PageProps<"/reglages">
   return (
     <>
       <AppNav current="/donnees" />
-      <main className="mx-auto flex w-full max-w-content flex-col gap-grid-gap px-page-x pt-6 pb-28 lg:pt-8 lg:pb-12">
-        <div>
+      <main className="mx-auto flex w-full max-w-content flex-col gap-grid-gap px-page-x pt-4 pb-28 lg:pt-6 lg:pb-12">
+        <div className="flex flex-col gap-1">
+          <Link href="/donnees" className="focus-ring -mx-2 inline-flex min-h-(--touch-min) items-center gap-1 self-start rounded-sm px-2 text-label text-accent-ink">
+            <Icon name="chevron" className="size-4 rotate-180" />
+            Données
+          </Link>
           <h1 className="font-display text-title-lg text-text">Réglages du moteur</h1>
-          <p className="mt-1 text-body-sm text-text-muted">
-            Les seuils utiles sont ci-dessous ; tous les autres se changent en mode avancé. <Link href="/donnees" className="text-accent-ink underline">Retour aux données</Link>
+          <p className="text-body-sm text-text-muted">
+            Les seuils utiles sont ci-dessous ; tous les autres se changent en mode avancé.
           </p>
         </div>
         {error && <p role="alert" className="rounded-md bg-alert-soft p-3.5 text-body-sm text-alert">{error}</p>}
@@ -58,11 +63,14 @@ async function Settings({ searchParams }: { searchParams: PageProps<"/reglages">
               name="params"
               rows={12}
               spellCheck={false}
+              aria-label="Surcharges JSON des paramètres"
               defaultValue={JSON.stringify(override, null, 2)}
-              className="w-full rounded-md border-(length:--border-hairline) border-line bg-surface-raised p-3 font-mono text-body-sm text-text"
+              className="focus-ring w-full rounded-md border-(length:--border-hairline) border-line-strong bg-surface-raised p-3 font-mono text-body text-text lg:text-body-sm"
             />
             <div className="flex gap-3">
-              <Button type="submit" variant="secondary">Enregistrer le JSON</Button>
+              <Button type="submit" variant="secondary" block>
+                Enregistrer le JSON
+              </Button>
             </div>
           </form>
         </Card>

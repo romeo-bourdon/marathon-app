@@ -21,13 +21,13 @@ const LEVEL: Record<AlertLevel, { word: string; tone: "alert" | "warn" | "info" 
 /** Alertes A1–A8 calculées par engine/science/alerts (la carte ne décide d'aucun seuil). */
 export function AlertsCard({ alerts }: { alerts: Alert[] }) {
   return (
-    <Card label="Alertes" badge={<span className="text-caption text-text-subtle">pas un avis médical</span>}>
-      <ul className="flex flex-col gap-3.5">
+    <Card label="Alertes" badge={<span className="shrink-0 whitespace-nowrap text-caption text-text-subtle">pas un avis médical</span>}>
+      <ul className="flex flex-col divide-y divide-line">
         {alerts.map((a) => (
-          <li key={a.code} className="flex flex-col gap-1">
+          <li key={a.code} className="flex flex-col gap-1 pt-3.5 first:pt-0 not-last:pb-3.5">
             <div className="flex flex-wrap items-center gap-2">
               <Chip tone={LEVEL[a.level].tone}>{LEVEL[a.level].word}</Chip>
-              <span className="text-body font-semibold text-text">{a.title}</span>
+              <span className="min-w-0 text-body font-semibold text-text">{a.title}</span>
             </div>
             <p className="text-body-sm text-text-muted">{a.message}</p>
             <p className="text-caption text-text-subtle">Source : {a.source}</p>

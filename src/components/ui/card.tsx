@@ -20,7 +20,7 @@ export function Card({ label, badge, highlight = false, children, className = ""
       } ${className}`}
     >
       {(label || badge) && (
-        <header className="mb-4 flex items-center justify-between gap-3">
+        <header className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           {label && <h2 className="eyebrow">{label}</h2>}
           {badge}
         </header>

@@ -17,14 +17,20 @@ export default function CoachPage({ searchParams }: PageProps<"/coach">) {
   return (
     <>
       <AppNav current="/coach" />
-      <main className="mx-auto flex w-full max-w-content flex-col gap-4 px-page-x pt-6 pb-28 lg:pt-8 lg:pb-12">
-        <div className="flex items-end justify-between gap-3">
-          <div>
+      <main
+        data-coach-shell
+        className="mx-auto flex h-[calc(100dvh-var(--header-height)-var(--nav-height)-env(safe-area-inset-bottom))] w-full max-w-content flex-col overflow-hidden px-page-x pt-4 lg:h-[calc(100dvh-var(--header-height))] lg:pt-6"
+      >
+        <div className="flex shrink-0 items-center justify-between gap-3 pb-3">
+          <div className="min-w-0">
             <h1 className="font-display text-title-lg text-text">Coach</h1>
             <p className="text-caption text-text-subtle">IA nourrie par les calculs de l&apos;app. Elle propose, tu décides. Pas un avis médical.</p>
           </div>
-          <form action={clearCoachAction}>
-            <button type="submit" className="focus-ring min-h-(--touch-min) rounded-md px-2 text-caption text-text-subtle hover:text-text">
+          <form action={clearCoachAction} className="shrink-0">
+            <button
+              type="submit"
+              className="focus-ring -mr-2 inline-flex min-h-(--touch-min) min-w-(--touch-min) items-center justify-center rounded-ctl px-3 text-body-sm font-semibold text-text-subtle transition-colors duration-(--motion-fast) ease-out hover:bg-surface-raised hover:text-text motion-reduce:transition-none"
+            >
               Effacer
             </button>
           </form>
@@ -46,15 +52,14 @@ async function Conversation({ searchParams }: { searchParams: PageProps<"/coach"
   await connection();
   const [{ q }, messages, proposals] = await Promise.all([searchParams, getCoachMessages(40), getPendingProposals(todayInParis())]);
   return (
-    <>
-      <Proposals items={proposals.map(toItem)} />
-      <Chat
+    <Chat
         // Repart de l'historique enregistré après « Effacer ».
         key={messages.length === 0 ? "vide" : "chat"}
         initial={messages.map((m) => ({ role: m.role, content: m.content }))}
         configured={coachModels().length > 0}
         question={typeof q === "string" ? q.slice(0, 500) : ""}
-      />
-    </>
+      >
+        <Proposals items={proposals.map(toItem)} />
+      </Chat>
   );
 }
