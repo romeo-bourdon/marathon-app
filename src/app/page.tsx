@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { AppNav } from "@/components/ui/app-nav";
+import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
 import { SESSION_TYPE_TONE } from "@/components/ui/session-type";
@@ -12,6 +13,7 @@ import { TrendChart } from "@/components/ui/trend-chart";
 import { WeekChart } from "@/components/ui/week-chart";
 import { WEEK_STATUS_CHIP } from "@/components/ui/week-status";
 import { getActivities, getLastSuccessfulSync, getLatestCheckin, getPlanStart, getRace, getSessions, getWellness } from "@/db/repository";
+import { getPendingProposals } from "@/db/coach";
 import { getScienceInputs, getScienceParams } from "@/db/science";
 import { readinessVerdict, scienceSnapshot } from "@/engine/science/snapshot";
 import { AlertsCard, LIGHT_STATUS } from "@/components/ui/alerts-card";
@@ -64,7 +66,7 @@ export default function TodayPage() {
 async function Today() {
   await connection();
   const today = todayInParis();
-  const [race, planStart, sessions, activities, wellness, checkin, lastSync] = await Promise.all([
+  const [race, planStart, sessions, activities, wellness, checkin, lastSync, proposals] = await Promise.all([
     getRace(),
     getPlanStart(),
     getSessions(today),
@@ -72,6 +74,7 @@ async function Today() {
     getWellness(addDays(today, -2), today),
     getLatestCheckin(today),
     getLastSuccessfulSync(),
+    getPendingProposals(today),
   ]);
 
   // Bandeau
@@ -286,6 +289,20 @@ async function Today() {
                   },
                 }))}
               />
+            </Card>
+          </div>
+          <div className="lg:order-last lg:col-span-6">
+            <Card label="Coach" badge={proposals.length > 0 ? <Chip tone="info">{proposals.length} à valider</Chip> : undefined}>
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <p className="text-body-sm text-text-muted">
+                  {proposals.length > 0
+                    ? "Le coach te propose de modifier ton plan. Rien ne change sans ton accord."
+                    : "Il voit ta forme, tes alertes, tes séances et ton plan. Demande-lui quoi faire aujourd'hui, ou d'adapter une séance."}
+                </p>
+                <ButtonLink href={proposals.length > 0 ? "/coach" : "/coach?q=Que faire aujourd'hui ?"} variant="secondary" block>
+                  {proposals.length > 0 ? "Voir la proposition" : "Demander au coach"}
+                </ButtonLink>
+              </div>
             </Card>
           </div>
           <div className="lg:order-last lg:col-span-6">

@@ -7,7 +7,9 @@ import { Card } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
 import { getScienceParams } from "@/db/science";
 import { DEFAULT_SCIENCE_PARAMS } from "@/engine/science/params";
-import { saveParamsAction } from "./actions";
+import { TextField } from "@/components/ui/text-field";
+import { saveFieldsAction, saveParamsAction } from "./actions";
+import { fieldValue, SETTING_FIELDS } from "./fields";
 
 export default function SettingsPage(props: PageProps<"/reglages">) {
   return (
@@ -19,7 +21,7 @@ export default function SettingsPage(props: PageProps<"/reglages">) {
 
 async function Settings({ searchParams }: { searchParams: PageProps<"/reglages">["searchParams"] }) {
   await connection();
-  const [{ override }, sp] = await Promise.all([getScienceParams(), searchParams]);
+  const [{ params, override }, sp] = await Promise.all([getScienceParams(), searchParams]);
   const error = typeof sp.erreur === "string" ? sp.erreur : null;
   return (
     <>
@@ -28,14 +30,30 @@ async function Settings({ searchParams }: { searchParams: PageProps<"/reglages">
         <div>
           <h1 className="font-display text-title-lg text-text">Réglages du moteur</h1>
           <p className="mt-1 text-body-sm text-text-muted">
-            Tous les seuils et constantes sont modifiables. Écris seulement ce que tu changes : le reste garde sa valeur par défaut
-            (ex. <code>{`{ "athlete": { "lthr": 172 }, "pain": { "morningOrange": 3 } }`}</code>). <Link href="/donnees" className="text-accent-ink underline">Retour aux données</Link>
+            Les seuils utiles sont ci-dessous ; tous les autres se changent en mode avancé. <Link href="/donnees" className="text-accent-ink underline">Retour aux données</Link>
           </p>
         </div>
-        {error && <Chip tone="alert">{error}</Chip>}
+        {error && <p role="alert" className="rounded-md bg-alert-soft p-3.5 text-body-sm text-alert">{error}</p>}
         {sp.ok && <Chip tone="good">Réglages enregistrés</Chip>}
-        <Card label="Mes changements (JSON)">
+        <Card label="Réglages courants">
+          <form action={saveFieldsAction} className="flex flex-col gap-5">
+            <div className="grid gap-5 lg:grid-cols-2">
+              {SETTING_FIELDS.map((f) => (
+                <TextField key={f.path} id={f.path} name={f.path} label={f.label} hint={f.hint} inputMode="decimal" defaultValue={fieldValue(params, f)} required={!f.optional} />
+              ))}
+            </div>
+            <div>
+              <Button type="submit" block>
+                Enregistrer
+              </Button>
+            </div>
+          </form>
+        </Card>
+        <Card label="Mode avancé (JSON)">
           <form action={saveParamsAction} className="flex flex-col gap-3">
+            <p className="text-body-sm text-text-muted">
+              Écris seulement ce que tu changes, par exemple <code className="break-all">{`{ "predict": { "riegelK": 1.08 } }`}</code>.
+            </p>
             <textarea
               name="params"
               rows={12}
@@ -44,7 +62,7 @@ async function Settings({ searchParams }: { searchParams: PageProps<"/reglages">
               className="w-full rounded-md border-(length:--border-hairline) border-line bg-surface-raised p-3 font-mono text-body-sm text-text"
             />
             <div className="flex gap-3">
-              <Button type="submit">Enregistrer</Button>
+              <Button type="submit" variant="secondary">Enregistrer le JSON</Button>
             </div>
           </form>
         </Card>

@@ -1,7 +1,7 @@
 {
- "_comment": "Sorties enregistrées au téléphone (app Strava), absentes de Garmin. Extraites par le QG via le connecteur Strava le 2026-11-18 (D18, D31). Résumés seulement : pas de GPS, pas de FC (le téléphone n'en mesure pas). Méthode : une activité Strava sans cadence ni calories = enregistrée au téléphone ; validée en recoupant les totaux hebdomadaires Garmin de l'app (S1 à S8 identiques). Exclus : le doublon téléphone du 2026-05-15 (même sortie que Garmin) et une activité vide du 2026-09-03. Ajout du 2026-12-03 : 2 sorties (29 nov., 2 déc.) faites au téléphone pendant la panne du chargeur Garmin (D36). Ajout du 2026-12-07 : sortie du 3 déc. (durée totale Strava de 18 h = enregistrement oublié, ramenée au temps en mouvement).",
- "count": 50,
- "total_km": 359.7,
+ "_comment": "Sorties enregistrées au téléphone (app Strava), absentes de Garmin. Extraites par le QG via le connecteur Strava le 2026-11-18 (D18, D31). Résumés seulement : pas de GPS, pas de FC (le téléphone n'en mesure pas). Méthode : une activité Strava sans cadence ni calories = enregistrée au téléphone ; validée en recoupant les totaux hebdomadaires Garmin de l'app (S1 à S8 identiques). Exclus : le doublon téléphone du 2026-05-15 (même sortie que Garmin) et une activité vide du 2026-09-03. Ajout du 2026-12-03 : 2 sorties (29 nov., 2 déc.) faites au téléphone pendant la panne du chargeur Garmin (D36). Ajout du 2026-12-07 : sortie du 3 déc. (durée totale Strava de 18 h = enregistrement oublié, ramenée au temps en mouvement). Ajout du 2026-12-25 : 5 sorties (8, 14, 19, 23 et 25 déc.) ; celle du 23 déc. (4,9 km en 1 h 29) est une randonnée, traitée comme de la marche par l'app (D28).",
+ "count": 55,
+ "total_km": 399.3,
  "activities": [
   {
    "strava_id": "18186425708",
@@ -502,6 +502,56 @@
    "moving_time_s": 1816,
    "elapsed_time_s": 1816,
    "elevation_gain_m": 6.8
+  },
+  {
+   "strava_id": "21273368595",
+   "start_local": "2026-12-08T13:24:15",
+   "timezone": "Europe/Paris",
+   "sport": "running",
+   "distance_m": 15073.1,
+   "moving_time_s": 4346,
+   "elapsed_time_s": 4360,
+   "elevation_gain_m": 16.1
+  },
+  {
+   "strava_id": "21345364800",
+   "start_local": "2026-12-14T19:16:30",
+   "timezone": "Europe/Paris",
+   "sport": "running",
+   "distance_m": 7312.0,
+   "moving_time_s": 2106,
+   "elapsed_time_s": 2135,
+   "elevation_gain_m": 8.4
+  },
+  {
+   "strava_id": "21398157129",
+   "start_local": "2026-12-19T12:57:12",
+   "timezone": "Europe/Paris",
+   "sport": "running",
+   "distance_m": 7870.9,
+   "moving_time_s": 2471,
+   "elapsed_time_s": 2543,
+   "elevation_gain_m": 66.7
+  },
+  {
+   "strava_id": "21440340699",
+   "start_local": "2026-12-23T06:54:49",
+   "timezone": "Europe/Paris",
+   "sport": "running",
+   "distance_m": 4948.2,
+   "moving_time_s": 5317,
+   "elapsed_time_s": 9689,
+   "elevation_gain_m": 374.4
+  },
+  {
+   "strava_id": "21461949772",
+   "start_local": "2026-12-25T11:01:00",
+   "timezone": "Europe/Paris",
+   "sport": "running",
+   "distance_m": 4383.3,
+   "moving_time_s": 1144,
+   "elapsed_time_s": 1144,
+   "elevation_gain_m": 53.3
   }
  ]
 }

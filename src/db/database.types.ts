@@ -59,6 +59,34 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"plan_change": {
+                  Row: {
+                    "after": NonNullable<Json>,"before": NonNullable<Json>,"created_at": string,"decided_at": string | null,"id": string,"planned_session_id": string,"reason": string,"status": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "after": NonNullable<Json>,"before": NonNullable<Json>,"created_at"?: string,"decided_at"?: string | null,"id"?: string,"planned_session_id": string,"reason": string,"status"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "after"?: NonNullable<Json>,"before"?: NonNullable<Json>,"created_at"?: string,"decided_at"?: string | null,"id"?: string,"planned_session_id"?: string,"reason"?: string,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"session_analysis": {
+                  Row: {
+                    "activity_id": string,"content": string,"created_at": string,"model": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activity_id": string,"content": string,"created_at"?: string,"model": string,"user_id"?: string
+                  }
+                  Update: {
+                    "activity_id"?: string,"content"?: string,"created_at"?: string,"model"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"coach_message": {
                   Row: {
                     "content": string,"created_at": string,"id": string,"role": string,"user_id": string

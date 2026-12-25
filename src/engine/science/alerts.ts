@@ -47,6 +47,9 @@ const SRC = {
   fokkema: "Fokkema 2020 (INSPIRE, 441 marathoniens)",
 };
 
+/** Nombre affiché en français (virgule décimale). */
+const fr = (x: number, digits: number) => x.toFixed(digits).replace(".", ",");
+
 /** Lundi de la semaine ISO contenant `date`. */
 function weekStart(date: string): string {
   const dow = (new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7;
@@ -148,7 +151,7 @@ export function alerts(input: AlertInput, p: ScienceParams = DEFAULT_SCIENCE_PAR
           code: "A6",
           level: lvl,
           title: `Séance +${Math.round(ratio * 100)} % vs ta plus longue sortie des ${p.load.spikeLookbackDays} jours`,
-          message: `${(last.distanceM / 1000).toFixed(1)} km contre ${(longest / 1000).toFixed(1)} km. Dans une grande étude, ce type de pic était associé à plus de blessures de surmenage.`,
+          message: `${fr((last.distanceM / 1000), 1)} km contre ${fr((longest / 1000), 1)} km. Dans une grande étude, ce type de pic était associé à plus de blessures de surmenage.`,
           source: SRC.runsafe,
         });
       }
@@ -167,7 +170,7 @@ export function alerts(input: AlertInput, p: ScienceParams = DEFAULT_SCIENCE_PAR
     loadAlerts.push({
       code: "A7",
       level: "attention",
-      title: `Semaine à ${weekKm.toFixed(1)} km (moyenne des ${p.load.weeklyLookbackWeeks} précédentes : ${prevMean.toFixed(1)} km)`,
+      title: `Semaine à ${fr(weekKm, 1)} km (moyenne des ${p.load.weeklyLookbackWeeks} précédentes : ${fr(prevMean, 1)} km)`,
       message: "Hausse de volume nette par rapport à tes dernières semaines.",
       source: SRC.nielsen,
     });
@@ -198,7 +201,7 @@ export function alerts(input: AlertInput, p: ScienceParams = DEFAULT_SCIENCE_PAR
       out.push({
         code: "I1",
         level: "info",
-        title: `Volume moyen ${avg4.toFixed(0)} km/sem`,
+        title: `Volume moyen ${fr(avg4, 0)} km/sem`,
         message: `Sous ${p.load.lowVolumeKm} km/sem, les marathoniens de l'étude INSPIRE finissaient en moyenne ~6 min plus lentement.`,
         source: SRC.fokkema,
       });

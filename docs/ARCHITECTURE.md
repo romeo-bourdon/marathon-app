@@ -43,7 +43,7 @@ Un dossier n'est créé que lorsqu'il reçoit du code (pas de dossier vide).
 | `samples/` (racine) | Réponses brutes de l'API pour l'exploration | **Ignoré par git**, jamais commité (traces GPS). |
 | `src/engine/` | Calculs : écarts, statuts, pourcentages ; plus tard temps par zone, charge, forme/fatigue, découplage FC/allure, prédictions | Fonctions pures, pas de réseau ni de base de données, tests obligatoires (`*.test.ts`, vitest). Formules référencées dans `SCIENCE.md` (à venir). |
 | `src/planner/` | Génération du plan (`buildPlan`), calendrier (semaine courante, phases), liaison prévu↔réalisé (`link.ts`, D28 à D30), résumés de semaine, données des écrans : `today.ts` (Aujourd'hui), `feed.ts` (Séances), `plan-view.ts` (Plan), `events.ts` (Échéances) ; plus tard règles d'adaptation | Fonctions pures qui reçoivent les données en argument. Le plan est une donnée, pas du texte (voir D11). |
-| `src/coach/` | Prompts et outils du coach IA (phase 3) | Outils en lecture seule + un outil « proposer une modification », toujours validée par Roméo. |
+| `src/coach/` | Coach IA : `context.ts` (contexte chiffré), `load.ts` (chargement), `tools.ts` (outils), `session.ts` (faits d'une séance), `model.ts` (Gemini, Groq) | Outils en lecture seule + un outil « proposer une modification », toujours validée par Roméo. |
 | `src/lib/` | Utilitaires neutres : dates (`dates.ts`), formatage d'affichage (`format.ts`), lecture des champs de formulaire (`form.ts`) | Fonctions pures, sans notion métier. |
 | `src/app/`, `src/components/` | Écrans : `/` Aujourd'hui, `/plan`, `/seances` (+ `/seances/[id]`, `/seances/ajout`), `/journal` (+ `/journal/matin`, `/journal/saisie`), `/echeances` (+ `/echeances/ajout`), `/design`, `/login`. Design system v2.2 dans `src/components/ui/` : les 13 composants de `DESIGN.md` §5 + `AppNav`, `BottomNav`, `Sheet` (formulaire : écran plein sur téléphone, panneau 480 px sur PC, D33), correspondances de tons (`session-type.ts`, `week-status.ts`, `tone.ts`). Enregistrements par server actions (`actions.ts` de chaque écran). | Aucun calcul métier dans l'UI : les écrans appellent `db/repository`, `planner/`, `engine/` et `lib/`, puis affichent. Les composants `ui/` reçoivent tout en props et n'importent jamais `db/`, `engine/` ni `planner/` (seulement leurs types). Le prototype v0 a été retiré (D25, P2-M9). |
 
@@ -92,10 +92,12 @@ Relations : plan 1→n plan_phase 1→n planned_session ; planned_session 1→0.
 
 Synchro (D21) : toutes les activités Garmin sont importées avec leur `sport` ; `engine/` et l'UI filtrent la course (`running`, `treadmill_running`). Les données de bien-être sont éparses (VFC depuis le 2026-05-17, peu de nuits de sommeil) : `engine/` gère les jours manquants sans interpolation silencieuse (D04).
 
+Coach (D43, D44) :
+- `coach_message` — historique du chat
+- `plan_change` — modifications du plan proposées par le coach : avant, après, raison, décision de Roméo
+- `session_analysis` — analyse IA d'une séance, texte explicatif sans nouveau chiffre (D04, D07, D20)
+
 Plus tard (créées quand elles servent) :
-- `plan_change` — trace des modifications du plan (D11), à la première modification manuelle (phase 2-3)
-- `coach_message` — historique du coach (phase 3)
-- `session_analysis` — analyse IA d'une séance (données + journal), texte explicatif sans nouveau chiffre (D04, D07, D20) — phase 3
 - `activity_metrics` — seulement si le calcul à la volée par `engine/` devient trop lent
 
 ## 5. Stack

@@ -1,20 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Barlow_Condensed } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-// Polices du design system v2.1 (DESIGN.md §4), auto-hébergées par next/font.
+// Polices du design system v2.1 (DESIGN.md §4), dans le repo : le build n'a pas besoin de Google Fonts (D44).
 // Barlow : texte courant (400 à 700).
-const sans = Barlow({
+const sans = localFont({
   variable: "--font-barlow",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  src: [
+    { path: "./fonts/barlow-400.woff2", weight: "400" },
+    { path: "./fonts/barlow-500.woff2", weight: "500" },
+    { path: "./fonts/barlow-600.woff2", weight: "600" },
+    { path: "./fonts/barlow-700.woff2", weight: "700" },
+  ],
 });
 
 // Barlow Condensed : chiffres et titres (600, 700).
-const display = Barlow_Condensed({
+const display = localFont({
   variable: "--font-barlow-condensed",
-  subsets: ["latin"],
-  weight: ["600", "700"],
+  src: [
+    { path: "./fonts/barlow-condensed-600.woff2", weight: "600" },
+    { path: "./fonts/barlow-condensed-700.woff2", weight: "700" },
+  ],
 });
 
 export const metadata: Metadata = {

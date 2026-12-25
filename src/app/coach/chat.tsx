@@ -1,21 +1,17 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
+import { RichText } from "@/components/ui/rich-text";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-const SUGGESTIONS = ["Que faire aujourd'hui ?", "Analyse ma semaine", "Explique mon score de forme", "Où en est ma prédiction marathon ?"];
+const SUGGESTIONS = ["Que faire aujourd'hui ?", "Analyse ma semaine", "Explique mon score de forme", "Où en est ma prédiction marathon ?", "Adapte ma prochaine séance si besoin"];
 
-/** Gras **texte** et listes simples : le reste reste du texte brut (pas de HTML injecté). */
-function renderText(text: string): ReactNode {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-    part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : <span key={i}>{part}</span>,
-  );
-}
-
-export function Chat({ initial, configured }: { initial: Msg[]; configured: boolean }) {
+export function Chat({ initial, configured, question }: { initial: Msg[]; configured: boolean; question: string }) {
   const [messages, setMessages] = useState<Msg[]>(initial);
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(question);
+  const router = useRouter();
   const [busy, setBusy] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -49,6 +45,8 @@ export function Chat({ initial, configured }: { initial: Msg[]; configured: bool
       });
     } finally {
       setBusy(false);
+      // Une proposition de modification a pu être créée : la page la recharge.
+      router.refresh();
       endRef.current?.scrollIntoView({ block: "end" });
     }
   }
@@ -66,18 +64,18 @@ export function Chat({ initial, configured }: { initial: Msg[]; configured: bool
         {messages.map((m, i) => (
           <li
             key={i}
-            className={`max-w-[92%] whitespace-pre-wrap rounded-lg px-3.5 py-2.5 text-body-sm ${
+            className={`max-w-[92%] rounded-lg px-3.5 py-2.5 text-body-sm ${
               m.role === "user" ? "self-end bg-accent-ink text-on-accent" : "self-start bg-surface-raised text-text"
             }`}
           >
-            {m.content ? renderText(m.content) : <span className="animate-pulse text-text-subtle">Le coach réfléchit…</span>}
+            {m.content ? <RichText text={m.content} /> : <span className="animate-pulse text-text-subtle">Le coach réfléchit…</span>}
           </li>
         ))}
       </ol>
       <div ref={endRef} />
       <div className="flex flex-wrap gap-2">
         {SUGGESTIONS.map((s) => (
-          <button key={s} type="button" disabled={busy} onClick={() => send(s)} className="focus-ring rounded-full border-(length:--border-hairline) border-line px-3 py-1.5 text-caption text-text-muted hover:text-text disabled:opacity-50">
+          <button key={s} type="button" disabled={busy} onClick={() => send(s)} className="focus-ring min-h-(--touch-min) rounded-pill border-(length:--border-hairline) border-line px-3.5 text-caption text-text-muted hover:text-text disabled:opacity-50">
             {s}
           </button>
         ))}

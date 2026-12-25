@@ -58,11 +58,14 @@ Prompts prêts à l'emploi : `docs/missions/phase-1.md`.
 
 ## Phase 4 — Intelligence (janv.) — D37
 - [x] `SCIENCE.md` : formules et sources (D41) — décisions ouvertes O1–O11 à trancher
-- [ ] Coach : modèle gratuit Gemini Flash / Groq (D40)
-- [ ] `src/engine/` : métriques d'entraînement (charge, forme/fatigue…) + tests
-- [ ] Vue « état de forme » (score calculé par `engine/`, remplace les valeurs « démo » de D16)
-- [ ] **Coach IA en chat**, réponses en temps réel (Gemini Flash, D40), accessible depuis Aujourd'hui (D37)
-- [ ] Analyse IA de chaque séance : données + journal (`session_analysis`, D20)
+- [x] Coach : modèle gratuit Gemini Flash / Groq (D40)
+- [x] `src/engine/` : métriques d'entraînement (charge, forme/fatigue…) + tests
+- [x] Vue « état de forme » (score calculé par `engine/`, remplace les valeurs « démo » de D16)
+- [x] **Coach IA en chat**, réponses en temps réel (Gemini Flash, D40), accessible depuis Aujourd'hui (D37)
+- [x] Analyse IA de chaque séance : données + journal (`session_analysis`, D20, D44)
+- [x] Modifications du plan proposées par le coach, validées par Roméo (`plan_change`, D07, D44)
+- [ ] Mise en ligne de la phase 4 : script SQL sur la base en ligne, puis fusion dans `main`
+- [ ] Première vraie conversation avec Gemini (testé jusqu'ici avec un faux modèle) et contrôle sur iPhone
 
 ## Phase 5 — Utilisation (fév.–avril)
 - [ ] Corrections et petites améliorations uniquement

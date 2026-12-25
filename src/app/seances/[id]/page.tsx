@@ -10,6 +10,7 @@ import { Icon } from "@/components/ui/icons";
 import { SESSION_TYPE_TONE } from "@/components/ui/session-type";
 import { Stat } from "@/components/ui/stat";
 import { TrendChart } from "@/components/ui/trend-chart";
+import { getSessionAnalysis } from "@/db/coach";
 import { getActivityDetail, getJournal, getPlanStart, getSessions, type ActivityDetail, type JournalAnswers } from "@/db/repository";
 import type { CompletedRun } from "@/db/types";
 import { lineGeometry } from "@/engine/chart";
@@ -30,6 +31,10 @@ import { planWeekOf } from "@/planner/feed";
 import { TYPE_LABELS } from "@/planner/plan";
 import type { Range, Session } from "@/planner/types";
 import { SessionCompare } from "../session-compare";
+import { Analysis } from "./analysis";
+
+/** Durée max. de la server action d'analyse (appel au modèle). */
+export const maxDuration = 60;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** Tours affichés par colonne du tableau sur PC (km 1-10 / 11-20). */
@@ -86,6 +91,7 @@ async function Detail({ params }: { params: PageProps<"/seances/[id]">["params"]
   const journal = details.find((d) => d.journal)?.journal ?? null;
   // Séance non faite : le journal porte la raison de l'écart (D20)
   const skippedJournal = session?.status === "skipped" ? await getJournal({ sessionId: session.id }) : null;
+  const analysis = main ? await getSessionAnalysis(main.activity.id) : null;
   const entryHref = main
     ? `/journal/saisie?activity=${main.activity.id}&from=/seances/${id}`
     : session
@@ -191,11 +197,9 @@ async function Detail({ params }: { params: PageProps<"/seances/[id]">["params"]
             </div>
           )}
 
-          {splits.length > 0 && (
+          {main && (
             <div className="order-6 lg:order-none">
-              <Card label="Analyse du coach" badge={<Chip>phase 3</Chip>}>
-                <p className="text-body text-text-muted">L&apos;analyse automatique de la séance arrive en phase 3.</p>
-              </Card>
+              <Analysis activityId={main.activity.id} content={analysis?.content ?? null} date={analysis ? formatDate(analysis.createdAt.slice(0, 10)) : null} />
             </div>
           )}
         </div>

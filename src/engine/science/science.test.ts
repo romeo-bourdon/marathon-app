@@ -325,6 +325,14 @@ describe("graphique PMC", () => {
 });
 
 import { validateOverride } from "./params";
+import { plannedSpike } from "./snapshot";
+describe("pic prévu", () => {
+  it("compare la séance prévue à la plus longue sortie récente", () => {
+    expect(plannedSpike(25, 15.1)).toBe(0.66);
+    expect(plannedSpike(10, 0)).toBeNull();
+  });
+});
+
 describe("réglages", () => {
   it("valide les clés et les types", () => {
     expect(validateOverride({ athlete: { hrMax: 192, lthr: null }, srpe: { defaultRpeByType: { trail: 5 } } })).toEqual([]);

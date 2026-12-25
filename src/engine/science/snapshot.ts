@@ -179,6 +179,11 @@ function roundOrNull(x: number | null): number | null {
   return x === null ? null : Math.round(x);
 }
 
+/** Écart (fraction) entre une distance prévue et la plus longue sortie des 30 derniers jours ; null sans sortie récente. */
+export function plannedSpike(plannedKm: number, longestRun30Km: number): number | null {
+  return longestRun30Km > 0 ? Math.round((plannedKm / longestRun30Km - 1) * 100) / 100 : null;
+}
+
 /** Phrase courte du feu de forme (sans vocabulaire médical, SCIENCE §3). */
 export function readinessVerdict(r: Readiness): string {
   if (r.pain.cap === "rouge") return "Douleur élevée ce matin : pas de séance de qualité aujourd'hui.";
